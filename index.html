@@ -1,0 +1,2522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DELFINA RIOS — Industrial Designer · Product &amp; Brand Development</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0a0a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Helvetica,Arial,sans-serif' font-size='26' letter-spacing='1'%3EDR%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Poppins:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-paper: #f7f7f6;
+      --bg-placeholder: #efefef;
+      --ink: #0a0a0a;
+      --ink-muted: #666666;
+      --ink-subtle: #a0a0a0;
+      --line: #e5e5e5;
+      --font-display: 'Helvetica Neue', 'Inter', -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+      --font-body: 'Poppins', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, sans-serif;
+      --max-w: 1480px;
+      --pad-x: clamp(20px, 4vw, 56px);
+      --transition: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-size: 13.5px;
+      font-weight: 300;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .micro-label {
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .display-title {
+      font-family: var(--font-display);
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: -0.04em;
+      line-height: 0.94;
+      color: var(--ink);
+    }
+
+    .section-heading {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 2.6vw, 34px);
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: -0.03em;
+      line-height: 1.04;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding-left: var(--pad-x);
+      padding-right: var(--pad-x);
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 24px;
+    }
+
+    .brand-logo {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      white-space: nowrap;
+      transition: opacity var(--transition);
+    }
+
+    .brand-logo:hover {
+      opacity: 0.55;
+    }
+
+    .brand-logo span.role-tag {
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      display: none;
+    }
+
+    @media (min-width: 1024px) {
+      .brand-logo span.role-tag {
+        display: inline;
+      }
+    }
+
+    .nav-desktop {
+      display: none;
+      align-items: center;
+      gap: clamp(20px, 3vw, 36px);
+    }
+
+    @media (min-width: 640px) {
+      .nav-desktop {
+        display: flex;
+      }
+    }
+
+    .nav-link {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      position: relative;
+      padding: 4px 0;
+      color: var(--ink-muted);
+      transition: color var(--transition);
+      white-space: nowrap;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--ink);
+    }
+
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: var(--ink);
+    }
+
+    .lang-switch {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: 8px;
+    }
+
+    .lang-btn {
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      padding: 3px 7px;
+      color: var(--ink-muted);
+      border: 1px solid transparent;
+      transition: all var(--transition);
+    }
+
+    .lang-btn.active {
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .mobile-controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .mobile-controls {
+        display: none;
+      }
+    }
+
+    .hamburger-btn {
+      width: 34px;
+      height: 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .hamburger-line {
+      width: 20px;
+      height: 1px;
+      background: var(--ink);
+      transition: transform var(--transition), opacity var(--transition);
+    }
+
+    .hamburger-btn.open .hamburger-line:nth-child(1) {
+      transform: translateY(6px) rotate(45deg);
+    }
+
+    .hamburger-btn.open .hamburger-line:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger-btn.open .hamburger-line:nth-child(3) {
+      transform: translateY(-6px) rotate(-45deg);
+    }
+
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      inset: 64px 0 0 0;
+      background: var(--bg);
+      z-index: 99;
+      padding: 48px var(--pad-x);
+      flex-direction: column;
+      justify-content: space-between;
+      border-top: 1px solid var(--line);
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    @media (min-width: 640px) {
+      .mobile-drawer.open {
+        display: none;
+      }
+    }
+
+    .mobile-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .mobile-nav-list button {
+      text-align: left;
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: -0.03em;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    .page-view {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 12px 22px;
+      border: 1px solid var(--ink);
+      transition: all var(--transition);
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .btn-primary:hover {
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .btn-outline:hover {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .text-link {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 2px;
+      transition: opacity var(--transition);
+    }
+
+    .text-link:hover {
+      opacity: 0.5;
+    }
+
+    /* Smart Media Slot */
+    .media-slot {
+      position: relative;
+      width: 100%;
+      background: var(--bg-placeholder);
+      overflow: hidden;
+    }
+
+    .media-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .project-card:hover .media-slot img {
+      transform: scale(1.02);
+    }
+
+    .media-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px;
+      background: var(--bg-placeholder);
+    }
+
+    .media-fallback-center {
+      align-self: center;
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    .media-fallback-center code {
+      display: block;
+      margin-top: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      color: var(--ink);
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    /* HOME HERO */
+    .hero {
+      padding: clamp(56px, 8vw, 110px) 0 clamp(64px, 9vw, 120px);
+    }
+
+    .hero-top-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: clamp(40px, 7vw, 88px);
+    }
+
+    .hero-title {
+      font-size: clamp(32px, 5.4vw, 78px);
+      max-width: 21ch;
+      margin-bottom: clamp(40px, 6vw, 72px);
+    }
+
+    .hero-bottom {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: end;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+    }
+
+    @media (min-width: 900px) {
+      .hero-bottom {
+        grid-template-columns: 6fr 6fr;
+      }
+    }
+
+    .hero-statement {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: var(--ink-muted);
+      max-width: 56ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (min-width: 900px) {
+      .hero-actions {
+        justify-content: flex-end;
+      }
+    }
+
+    .section-block {
+      padding: clamp(64px, 8vw, 120px) 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: clamp(32px, 5vw, 56px);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(44px, 6vw, 72px) clamp(20px, 2.5vw, 32px);
+    }
+
+    @media (min-width: 768px) {
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .project-card.featured {
+        grid-column: span 2;
+      }
+    }
+
+    .project-card {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card .media-slot {
+      aspect-ratio: 4 / 3;
+      margin-bottom: 14px;
+    }
+
+    .project-card.featured .media-slot {
+      aspect-ratio: 16 / 7.8;
+    }
+
+    .project-header-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .project-title {
+      font-family: var(--font-display);
+      font-size: clamp(16px, 1.5vw, 20px);
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+    }
+
+    .project-summary {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 13px;
+      color: var(--ink-muted);
+      max-width: 62ch;
+      line-height: 1.65;
+    }
+
+    .capabilities-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px 32px;
+    }
+
+    @media (min-width: 768px) {
+      .capabilities-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1100px) {
+      .capabilities-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .capability-item {
+      border-top: 1px solid var(--ink);
+      padding-top: 18px;
+    }
+
+    .cap-num {
+      font-family: var(--font-display);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+    }
+
+    .cap-title {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      margin-bottom: 10px;
+    }
+
+    .cap-desc {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.65;
+    }
+
+    .editorial-table {
+      width: 100%;
+      border-top: 1px solid var(--line);
+    }
+
+    .table-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+      align-items: baseline;
+    }
+
+    @media (min-width: 768px) {
+      .table-row {
+        grid-template-columns: 1.6fr 3.6fr 3.2fr 3.6fr;
+        gap: 24px;
+      }
+    }
+
+    .table-row.clickable {
+      cursor: pointer;
+      transition: opacity var(--transition), padding-left var(--transition);
+    }
+
+    .table-row.clickable:hover {
+      padding-left: 8px;
+      opacity: 0.65;
+    }
+
+    .work-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding: 20px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      margin-top: 32px;
+      margin-bottom: 56px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .filter-btn {
+      font-family: var(--font-display);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-subtle);
+      padding: 4px 0;
+      border-bottom: 1px solid transparent;
+      transition: all var(--transition);
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      color: var(--ink);
+    }
+
+    .filter-btn.active {
+      border-bottom-color: var(--ink);
+    }
+
+    .view-toggle {
+      display: flex;
+      gap: 16px;
+    }
+
+    .view-btn {
+      font-family: var(--font-display);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-subtle);
+    }
+
+    .view-btn.active {
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* CASE STUDY */
+    .cs-top-bar {
+      padding: 36px 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cs-editorial-header {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      padding: 28px 0 48px;
+      border-top: 1px solid var(--line);
+    }
+
+    @media (min-width: 900px) {
+      .cs-editorial-header {
+        grid-template-columns: 3.5fr 5.5fr 3fr;
+        gap: 48px;
+      }
+    }
+
+    .cs-project-name {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 2.2vw, 30px);
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      margin-bottom: 8px;
+    }
+
+    .cs-overview-col h4,
+    .cs-scope-col h4 {
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+
+    .cs-overview-col p {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--ink-muted);
+    }
+
+    .cs-scope-list {
+      font-family: var(--font-body);
+      font-weight: 300;
+      list-style: none;
+      font-size: 12.5px;
+      line-height: 1.7;
+      color: var(--ink-muted);
+    }
+
+    .cs-gallery-pair {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .cs-gallery-pair {
+        grid-template-columns: 7fr 5fr;
+      }
+    }
+
+    .cs-media-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .cs-media-grid.cols-2,
+      .cs-media-grid.cols-3 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .cs-media-grid.cols-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .cs-step {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      padding: 56px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    @media (min-width: 900px) {
+      .cs-step {
+        grid-template-columns: 4fr 8fr;
+        gap: 48px;
+      }
+    }
+
+    .cs-step-content p {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      margin-bottom: 16px;
+      max-width: 64ch;
+      line-height: 1.75;
+    }
+
+    .cs-step-content p:last-of-type {
+      margin-bottom: 24px;
+    }
+
+    .cs-subblock {
+      margin-bottom: 52px;
+    }
+
+    .cs-subblock:last-child {
+      margin-bottom: 0;
+    }
+
+    .cs-archive {
+      padding: 64px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .cs-archive-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .cs-archive-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    @media (min-width: 900px) {
+      .cs-archive-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+    }
+
+    .cs-full-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* Case Study Video Block */
+    .cs-video-section {
+      padding: 64px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .cs-video-wrapper {
+      position: relative;
+      width: 100%;
+      background: var(--bg-paper);
+      overflow: hidden;
+    }
+
+    .cs-video-wrapper video {
+      width: 100%;
+      max-height: 78vh;
+      display: block;
+      margin: 0 auto;
+      background: #0a0a0a;
+    }
+
+    .cs-next {
+      padding: 56px 0;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    /* ABOUT PAGE */
+    .about-spread {
+      padding: clamp(56px, 8vw, 120px) 0 clamp(64px, 9vw, 128px);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(40px, 6vw, 88px);
+      align-items: start;
+    }
+
+    @media (min-width: 900px) {
+      .about-spread {
+        grid-template-columns: 5.5fr 6.5fr;
+      }
+    }
+
+    .portrait-slot {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+    }
+
+    .portrait-slot img {
+      object-position: center top;
+    }
+
+    .portrait-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    .about-bio-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .about-headline {
+      font-size: clamp(26px, 3.3vw, 46px);
+      line-height: 1.02;
+      margin-top: 18px;
+      margin-bottom: 32px;
+      max-width: 19ch;
+    }
+
+    .about-bio-text {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 14.5px;
+      line-height: 1.8;
+      color: var(--ink);
+      max-width: 54ch;
+      margin-bottom: 20px;
+    }
+
+    .about-bio-subtext {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 13.5px;
+      line-height: 1.8;
+      color: var(--ink-muted);
+      max-width: 54ch;
+      margin-bottom: 36px;
+    }
+
+    .about-cv-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+    }
+
+    .about-band {
+      padding: clamp(56px, 7vw, 104px) 0;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    @media (min-width: 900px) {
+      .about-band {
+        grid-template-columns: 4fr 8fr;
+        gap: 64px;
+      }
+    }
+
+    .about-band-title {
+      font-family: var(--font-display);
+      font-size: clamp(20px, 2.4vw, 30px);
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .about-exp-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .about-exp-row:first-child {
+      padding-top: 0;
+    }
+
+    @media (min-width: 768px) {
+      .about-exp-row {
+        grid-template-columns: 3.5fr 5fr 3.5fr;
+        gap: 24px;
+        align-items: baseline;
+      }
+    }
+
+    .about-cap-2col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px 48px;
+    }
+
+    @media (min-width: 768px) {
+      .about-cap-2col {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .about-cap-item {
+      border-top: 1px solid var(--line);
+      padding-top: 18px;
+    }
+
+    .about-2col-footer {
+      padding: clamp(56px, 7vw, 104px) 0 clamp(72px, 9vw, 128px);
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 56px;
+    }
+
+    @media (min-width: 900px) {
+      .about-2col-footer {
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+      }
+    }
+
+    .about-edu-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .about-tools-flow {
+      font-family: var(--font-body);
+      font-weight: 300;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      line-height: 1.85;
+      color: var(--ink);
+    }
+
+    .about-tools-flow span {
+      color: var(--ink-subtle);
+    }
+
+    /* CONTACT PAGE */
+    .contact-layout {
+      padding: clamp(64px, 9vw, 128px) 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 56px;
+    }
+
+    @media (min-width: 900px) {
+      .contact-layout {
+        grid-template-columns: 7fr 5fr;
+      }
+    }
+
+    .contact-email-big {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 3vw, 40px);
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      border-bottom: 1px solid var(--ink);
+      display: inline-block;
+      padding-bottom: 4px;
+      margin: 28px 0;
+      word-break: break-all;
+    }
+
+    .contact-card {
+      border-top: 1px solid var(--ink);
+      padding-top: 24px;
+    }
+
+    .contact-row {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 48px 0 36px;
+      background: var(--bg);
+    }
+
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 32px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .footer-bottom {
+      padding-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      font-family: var(--font-display);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--ink);
+      color: var(--bg);
+      padding: 11px 18px;
+      font-family: var(--font-display);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      z-index: 999;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container header-inner">
+      <button class="brand-logo" onclick="navigate('home')" title="Home">
+        <span>DELFINA RIOS</span>
+        <span class="role-tag" data-i18n="headerRole">INDUSTRIAL &amp; BRAND DESIGN</span>
+      </button>
+
+      <nav class="nav-desktop" aria-label="Main navigation">
+        <button class="nav-link" data-route="work" onclick="navigate('work')" data-i18n="navWork">Work</button>
+        <button class="nav-link" data-route="about" onclick="navigate('about')" data-i18n="navAbout">About</button>
+        <button class="nav-link" data-route="contact" onclick="navigate('contact')" data-i18n="navContact">Contact</button>
+        <div class="lang-switch" aria-label="Language switch">
+          <button class="lang-btn active" data-lang="en" onclick="setLang('en')">EN</button>
+          <button class="lang-btn" data-lang="es" onclick="setLang('es')">ES</button>
+        </div>
+      </nav>
+
+      <div class="mobile-controls">
+        <div class="lang-switch">
+          <button class="lang-btn active" data-lang="en" onclick="setLang('en')">EN</button>
+          <button class="lang-btn" data-lang="es" onclick="setLang('es')">ES</button>
+        </div>
+        <button class="hamburger-btn" onclick="toggleMobileMenu()" id="menuToggleBtn" aria-label="Toggle menu" aria-expanded="false">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE DRAWER -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div class="mobile-nav-list">
+      <button onclick="mobileNav('home')" data-i18n="navHome">Home</button>
+      <button onclick="mobileNav('work')" data-i18n="navWork">Work</button>
+      <button onclick="mobileNav('about')" data-i18n="navAbout">About</button>
+      <button onclick="mobileNav('contact')" data-i18n="navContact">Contact</button>
+    </div>
+    <div>
+      <p class="micro-label" style="margin-bottom: 6px;">[ BUENOS AIRES, ARGENTINA ]</p>
+      <p style="font-size: 13px;">delfinarios931@gmail.com</p>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <main>
+
+    <!-- 1. HOME -->
+    <section id="view-home" class="page-view active">
+      <div class="hero">
+        <div class="container">
+          <div class="hero-top-meta">
+            <span class="micro-label" data-i18n="heroEyebrow">[ DELFINA RIOS — INDUSTRIAL DESIGNER · PRODUCT &amp; BRAND DEVELOPMENT ]</span>
+            <span class="micro-label" data-i18n="heroLocation">[ BUENOS AIRES, AR — ON-SITE · HYBRID · REMOTE ]</span>
+          </div>
+          <h1 class="display-title hero-title" data-i18n="heroTitle">
+            CREATING PRODUCTS AND SHAPING THE WAY THEY ARE COMMUNICATED — FROM CONCEPT TO OBJECT.
+          </h1>
+          <div class="hero-bottom">
+            <p class="hero-statement" data-i18n="heroStatement">
+              Hi! I'm Delfina, an Industrial Designer—curious by nature and passionate about turning ideas into objects and experiences. I explore design from research and 3D development to visual communication, combining creativity, strategy, and functionality.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" onclick="navigate('work')" data-i18n="ctaSelectedWork">Selected Work →</button>
+              <button class="btn btn-outline" onclick="downloadCV()" data-i18n="ctaDownloadCV">Download CV (PDF)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="micro-label" data-i18n="homeProjectsLabel">01 / SELECTED WORKS</span>
+              <h2 class="section-heading" style="margin-top: 8px;" data-i18n="homeProjectsTitle">Selected Projects</h2>
+            </div>
+            <button class="text-link" onclick="navigate('work')" data-i18n="viewAllProjects">View all &amp; filter →</button>
+          </div>
+          <div class="projects-grid" id="homeProjectsGrid"></div>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="micro-label" data-i18n="homeCapLabel">02 / CAPABILITIES</span>
+              <h2 class="section-heading" style="margin-top: 8px;" data-i18n="homeCapTitle">End-to-End Approach</h2>
+            </div>
+            <button class="text-link" onclick="navigate('about')" data-i18n="moreAboutLink">Who I am &amp; toolkit →</button>
+          </div>
+          <div class="capabilities-grid" id="homeCapabilitiesGrid"></div>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="micro-label" data-i18n="homeExpLabel">03 / TRAJECTORY</span>
+              <h2 class="section-heading" style="margin-top: 8px;" data-i18n="homeExpTitle">Experience</h2>
+            </div>
+            <button class="text-link" onclick="navigate('about')" data-i18n="viewFullTimeline">Full profile →</button>
+          </div>
+          <div class="editorial-table" id="homeExperienceTable"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. WORK -->
+    <section id="view-work" class="page-view">
+      <div class="container" style="padding-top: clamp(48px, 6vw, 88px); padding-bottom: 104px;">
+        <span class="micro-label" data-i18n="workEyebrow">[ PORTFOLIO INDEX · 2022 – 2026 ]</span>
+        <h1 class="display-title" style="font-size: clamp(36px, 5vw, 72px); margin-top: 14px;" data-i18n="workTitle">Selected Works</h1>
+
+        <div class="work-toolbar">
+          <div class="filter-group">
+            <button class="filter-btn active" data-filter="all" onclick="setFilter('all')" data-i18n="filterAll">All (06)</button>
+            <button class="filter-btn" data-filter="product" onclick="setFilter('product')" data-i18n="filterProduct">Product &amp; 3D</button>
+            <button class="filter-btn" data-filter="brand" onclick="setFilter('brand')" data-i18n="filterBrand">Brand &amp; Communication</button>
+          </div>
+
+          <div class="view-toggle">
+            <button class="view-btn active" id="btnViewGrid" onclick="setViewMode('grid')">Grid</button>
+            <button class="view-btn" id="btnViewIndex" onclick="setViewMode('index')">Index</button>
+          </div>
+        </div>
+
+        <div id="workProjectsContainer"></div>
+      </div>
+    </section>
+
+    <!-- 3. CASE STUDY -->
+    <section id="view-case" class="page-view">
+      <div class="container" id="caseStudyContent"></div>
+    </section>
+
+    <!-- 4. ABOUT -->
+    <section id="view-about" class="page-view">
+      <div class="container">
+        <div class="about-spread">
+          <div>
+            <div class="media-slot portrait-slot">
+              <img src="images/portrait.jpg" alt="Delfina Rios — Industrial Designer" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="media-fallback">
+                <span class="micro-label">PORTRAIT</span>
+                <div class="media-fallback-center">
+                  <span data-i18n="portraitPlaceholder">[ B&amp;W EDITORIAL PORTRAIT ]</span>
+                  <code>images/portrait.jpg</code>
+                </div>
+                <span class="micro-label">DELFINA RIOS</span>
+              </div>
+            </div>
+            <div class="portrait-caption">
+              <span class="micro-label">DELFINA RIOS</span>
+              <span class="micro-label" data-i18n="valAvailabilityShort">BUENOS AIRES · ON-SITE · HYBRID · REMOTE</span>
+            </div>
+          </div>
+
+          <div class="about-bio-col">
+            <div>
+              <span class="micro-label" style="color: var(--ink);" data-i18n="aboutEyebrow">WHO I AM</span>
+              <h1 class="display-title about-headline" data-i18n="aboutHeadline">
+                HOW DO IDEAS TAKE SHAPE? FROM THE FIRST QUESTION TO THE FINAL DETAIL.
+              </h1>
+              <p class="about-bio-text" data-i18n="aboutBio1">
+                I'm Delfina, an Industrial Designer (UADE) exploring the intersection of concept, function, and visual communication—complemented by training in Product Management (UTN), UX/UI Design, and AI applied to design.
+              </p>
+              <p class="about-bio-subtext" data-i18n="aboutBio2">
+                My work combines research, trend analysis, and strategic thinking with hands-on execution—from CAD modeling, 3D prototyping, and manufacturing logic to packaging coordination and brand communication. I enjoy integrating AI tools to optimize processes and expand creative exploration, with a particular interest in consumer goods, accessories, structural packaging, and brand-led experiences.
+              </p>
+            </div>
+
+            <div class="about-cv-row">
+              <button class="btn btn-primary" onclick="downloadCV('en')">Download CV — EN (PDF)</button>
+              <button class="btn btn-outline" onclick="downloadCV('es')">Descargar CV — ES (PDF)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-band">
+          <div>
+            <span class="micro-label" style="display: block; margin-bottom: 8px;">01</span>
+            <h2 class="about-band-title" data-i18n="aboutExpTitle">Experience</h2>
+          </div>
+          <div id="aboutExperienceList"></div>
+        </div>
+
+        <div class="about-band">
+          <div>
+            <span class="micro-label" style="display: block; margin-bottom: 8px;">02</span>
+            <h2 class="about-band-title" data-i18n="aboutSkillsTitle">Capabilities</h2>
+          </div>
+          <div class="about-cap-2col" id="aboutCapabilitiesGrid"></div>
+        </div>
+
+        <div class="about-2col-footer">
+          <div>
+            <span class="micro-label" style="display: block; margin-bottom: 8px;">03</span>
+            <h2 class="about-band-title" style="margin-bottom: 24px;" data-i18n="aboutEduTitle">Education</h2>
+            <div style="border-top: 1px solid var(--line);" id="aboutEducationList"></div>
+
+            <div style="margin-top: 32px;">
+              <span class="micro-label" style="display: block; margin-bottom: 12px; color: var(--ink);" data-i18n="aboutCoursesTitle">Additional Courses</span>
+              <div style="border-top: 1px solid var(--line);" id="aboutCoursesList"></div>
+            </div>
+          </div>
+
+          <div>
+            <span class="micro-label" style="display: block; margin-bottom: 8px;">04</span>
+            <h2 class="about-band-title" style="margin-bottom: 24px;" data-i18n="aboutToolsTitle">Toolkit &amp; Languages</h2>
+            <div class="about-tools-flow" id="aboutSoftwareFlow"></div>
+            <div style="margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: baseline;">
+              <span class="micro-label" data-i18n="labelLanguages">Languages</span>
+              <span style="font-size: 13.5px; font-weight: 300;" data-i18n="valLanguages">Spanish (Native) · English (Advanced)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CONTACT -->
+    <section id="view-contact" class="page-view">
+      <div class="container">
+        <div class="contact-layout">
+          <div>
+            <span class="micro-label" data-i18n="contactEyebrow">[ GET IN TOUCH ]</span>
+            <h1 class="display-title" style="font-size: clamp(36px, 5vw, 68px); margin-top: 14px;" data-i18n="contactTitle">
+              LET'S BUILD PRODUCTS &amp; BRANDS WITH PURPOSE.
+            </h1>
+            <p style="font-size: 13.5px; font-weight: 300; color: var(--ink-muted); max-width: 52ch; margin-top: 20px; line-height: 1.7;" data-i18n="contactDesc">
+              Open to international opportunities in Product Development, Industrial Design, Brand Systems, and Marketing.
+            </p>
+            <div>
+              <a href="mailto:delfinarios931@gmail.com" class="contact-email-big">delfinarios931@gmail.com</a>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px;">
+              <button class="btn btn-primary" onclick="copyEmail()" data-i18n="copyEmailBtn">Copy Email Address</button>
+              <a class="btn btn-outline" href="https://www.linkedin.com/in/delfinarios/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <span class="micro-label" data-i18n="contactDetailsLabel">[ DETAILS ]</span>
+            <div class="contact-row" style="margin-top: 12px;">
+              <p class="micro-label" data-i18n="labelLocation">Location &amp; Timezone</p>
+              <p style="margin-top: 4px; font-weight: 300;">Buenos Aires, Argentina (GMT-3)</p>
+            </div>
+            <div class="contact-row">
+              <p class="micro-label" data-i18n="labelLanguages">Languages</p>
+              <p style="margin-top: 4px; font-weight: 300;" data-i18n="valLanguages">Spanish (Native) · English (Advanced)</p>
+            </div>
+            <div class="contact-row">
+              <p class="micro-label" data-i18n="labelAvailability">Availability</p>
+              <p style="margin-top: 4px; font-weight: 300;" data-i18n="valAvailability">On-site · Hybrid · Remote</p>
+            </div>
+            <div class="contact-row" style="border-bottom: none;">
+              <p class="micro-label" data-i18n="labelResume">Resume / CV</p>
+              <div style="display: flex; gap: 10px; margin-top: 10px;">
+                <button class="btn btn-outline" style="padding: 9px 14px;" onclick="downloadCV('en')">CV (EN)</button>
+                <button class="btn btn-outline" style="padding: 9px 14px;" onclick="downloadCV('es')">CV (ES)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <span class="micro-label" data-i18n="footerEyebrow">[ OPEN FOR OPPORTUNITIES ]</span>
+          <h3 class="display-title" style="font-size: clamp(24px, 3vw, 40px); margin-top: 10px;">
+            <a href="mailto:delfinarios931@gmail.com">delfinarios931@gmail.com</a>
+          </h3>
+        </div>
+        <div class="footer-links">
+          <button class="text-link" onclick="copyEmail()" data-i18n="copyEmailShort">Copy Email</button>
+          <a class="text-link" href="https://www.linkedin.com/in/delfinarios/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <button class="text-link" onclick="downloadCV()" data-i18n="footerCV">Download CV</button>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 DELFINA RIOS — BUENOS AIRES, ARGENTINA</span>
+        <span data-i18n="footerNote">INDUSTRIAL DESIGN · PRODUCT &amp; BRAND DEVELOPMENT</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const state = {
+      lang: 'en',
+      route: 'home',
+      filter: 'all',
+      viewMode: 'grid',
+      currentProjectId: null
+    };
+
+    const i18n = {
+      en: {
+        headerRole: 'INDUSTRIAL & BRAND DESIGN',
+        navHome: 'Home',
+        navWork: 'Work',
+        navAbout: 'About',
+        navContact: 'Contact',
+        heroEyebrow: '[ DELFINA RIOS — INDUSTRIAL DESIGNER · PRODUCT & BRAND DEVELOPMENT ]',
+        heroLocation: '[ BUENOS AIRES, AR — ON-SITE · HYBRID · REMOTE ]',
+        heroTitle: 'CREATING PRODUCTS AND SHAPING THE WAY THEY ARE COMMUNICATED — FROM CONCEPT TO OBJECT.',
+        heroStatement: "Hi! I'm Delfina, an Industrial Designer—curious by nature and passionate about turning ideas into objects and experiences. I explore design from research and 3D development to visual communication, combining creativity, strategy, and functionality.",
+        ctaSelectedWork: 'Selected Work →',
+        ctaDownloadCV: 'Download CV (PDF)',
+        homeProjectsLabel: '01 / SELECTED WORKS',
+        homeProjectsTitle: 'Selected Projects',
+        viewAllProjects: 'View all & filter →',
+        homeCapLabel: '02 / CAPABILITIES',
+        homeCapTitle: 'End-to-End Approach',
+        moreAboutLink: 'Who I am & toolkit →',
+        homeExpLabel: '03 / TRAJECTORY',
+        homeExpTitle: 'Experience',
+        viewFullTimeline: 'Full profile →',
+        workEyebrow: '[ PORTFOLIO INDEX · 2022 – 2026 ]',
+        workTitle: 'Selected Works',
+        filterAll: 'All (06)',
+        filterProduct: 'Product & 3D',
+        filterBrand: 'Brand & Communication',
+        portraitPlaceholder: '[ B&W EDITORIAL PORTRAIT ]',
+        aboutEyebrow: 'WHO I AM',
+        aboutHeadline: 'HOW DO IDEAS TAKE SHAPE? FROM THE FIRST QUESTION TO THE FINAL DETAIL.',
+        aboutBio1: "I'm Delfina, an Industrial Designer (UADE) exploring the intersection of concept, function, and visual communication—complemented by training in Product Management (UTN), UX/UI Design, and AI applied to design.",
+        aboutBio2: 'My work combines research, trend analysis, and strategic thinking with hands-on execution—from CAD modeling, 3D prototyping, and manufacturing logic to packaging coordination and brand communication. I enjoy integrating AI tools to optimize processes and expand creative exploration, with a particular interest in consumer goods, accessories, structural packaging, and brand-led experiences.',
+        aboutExpTitle: 'Experience',
+        aboutEduTitle: 'Education',
+        aboutCoursesTitle: 'Additional Courses',
+        aboutSkillsTitle: 'Capabilities',
+        aboutToolsTitle: 'Toolkit & Languages',
+        contactEyebrow: '[ GET IN TOUCH ]',
+        contactTitle: "LET'S BUILD PRODUCTS & BRANDS WITH PURPOSE.",
+        contactDesc: 'Open to international opportunities in Product Development, Industrial Design, Brand Systems, and Marketing.',
+        copyEmailBtn: 'Copy Email Address',
+        copyEmailShort: 'Copy Email',
+        contactDetailsLabel: '[ DETAILS ]',
+        labelLocation: 'Location & Timezone',
+        labelLanguages: 'Languages',
+        valLanguages: 'Spanish (Native) · English (Advanced)',
+        labelAvailability: 'Availability',
+        valAvailability: 'On-site · Hybrid · Remote',
+        valAvailabilityShort: 'BUENOS AIRES · ON-SITE · HYBRID · REMOTE',
+        labelResume: 'Resume / CV',
+        footerEyebrow: '[ OPEN FOR OPPORTUNITIES ]',
+        footerCV: 'Download CV',
+        footerNote: 'INDUSTRIAL DESIGN · PRODUCT & BRAND DEVELOPMENT',
+        backToWork: '← Back to Work',
+        nextProject: 'Next Project →',
+        overviewLabel: 'Overview',
+        scopeLabel: 'Scope of Work',
+        copiedToast: 'Email copied: delfinarios931@gmail.com'
+      },
+      es: {
+        headerRole: 'DISEÑO INDUSTRIAL & MARCA',
+        navHome: 'Inicio',
+        navWork: 'Proyectos',
+        navAbout: 'Sobre mí',
+        navContact: 'Contacto',
+        heroEyebrow: '[ DELFINA RIOS — DISEÑADORA INDUSTRIAL · DESARROLLO DE PRODUCTO Y MARCA ]',
+        heroLocation: '[ BUENOS AIRES, AR — PRESENCIAL · HÍBRIDO · REMOTO ]',
+        heroTitle: 'CREANDO PRODUCTOS Y DANDO FORMA A CÓMO SE COMUNICAN — DEL CONCEPTO AL OBJETO.',
+        heroStatement: '¡Hola! Soy Delfina, Diseñadora Industrial, curiosa por naturaleza y apasionada por transformar ideas en objetos y experiencias. Exploro el diseño desde la investigación y el desarrollo 3D hasta la comunicación visual, combinando creatividad, estrategia y funcionalidad.',
+        ctaSelectedWork: 'Ver Proyectos →',
+        ctaDownloadCV: 'Descargar CV (PDF)',
+        homeProjectsLabel: '01 / TRABAJOS SELECCIONADOS',
+        homeProjectsTitle: 'Proyectos Seleccionados',
+        viewAllProjects: 'Ver todos y filtrar →',
+        homeCapLabel: '02 / CAPACIDADES',
+        homeCapTitle: 'Enfoque Integral',
+        moreAboutLink: 'Quién soy y herramientas →',
+        homeExpLabel: '03 / TRAYECTORIA',
+        homeExpTitle: 'Experiencia',
+        viewFullTimeline: 'Perfil completo →',
+        workEyebrow: '[ ÍNDICE DE PORTFOLIO · 2022 – 2026 ]',
+        workTitle: 'Proyectos Seleccionados',
+        filterAll: 'Todos (06)',
+        filterProduct: 'Producto & 3D',
+        filterBrand: 'Marca & Comunicación',
+        portraitPlaceholder: '[ RETRATO EDITORIAL B&N ]',
+        aboutEyebrow: 'QUIÉN SOY',
+        aboutHeadline: '¿CÓMO TOMAN FORMA LAS IDEAS? DE LA PRIMERA PREGUNTA AL ÚLTIMO DETALLE.',
+        aboutBio1: 'Soy Delfina, Diseñadora Industrial (UADE) enfocada en el cruce entre concepto, función y comunicación visual, con formación complementaria en Product Management (UTN), diseño UX/UI e Inteligencia Artificial aplicada al diseño.',
+        aboutBio2: 'Mi enfoque integra investigación, análisis de tendencias y pensamiento estratégico con ejecución real: desde modelado CAD, prototipado 3D y lógica productiva hasta coordinación de packaging y comunicación de marca. Me gusta incorporar herramientas de Inteligencia Artificial para optimizar procesos y potenciar la exploración creativa; me interesan especialmente los productos de consumo, accesorios, envases y experiencias guiadas por la marca.',
+        aboutExpTitle: 'Experiencia',
+        aboutEduTitle: 'Educación',
+        aboutCoursesTitle: 'Formación Complementaria',
+        aboutSkillsTitle: 'Capacidades',
+        aboutToolsTitle: 'Herramientas e Idiomas',
+        contactEyebrow: '[ CONTACTO ]',
+        contactTitle: 'CONSTRUYAMOS PRODUCTOS Y MARCAS CON PROPÓSITO.',
+        contactDesc: 'Abierta a oportunidades internacionales en Desarrollo de Producto, Diseño Industrial, Comunicación de Marca y Marketing.',
+        copyEmailBtn: 'Copiar Email',
+        copyEmailShort: 'Copiar Email',
+        contactDetailsLabel: '[ DATOS ]',
+        labelLocation: 'Ubicación y Huso Horario',
+        labelLanguages: 'Idiomas',
+        valLanguages: 'Español (Nativo) · Inglés (Avanzado)',
+        labelAvailability: 'Disponibilidad',
+        valAvailability: 'Presencial · Híbrido · Remoto',
+        valAvailabilityShort: 'BUENOS AIRES · PRESENCIAL · HÍBRIDO · REMOTO',
+        labelResume: 'Currículum / CV',
+        footerEyebrow: '[ ABIERTA A OPORTUNIDADES ]',
+        footerCV: 'Descargar CV',
+        footerNote: 'DISEÑO INDUSTRIAL · DESARROLLO DE PRODUCTO Y MARCA',
+        backToWork: '← Volver a Proyectos',
+        nextProject: 'Siguiente Proyecto →',
+        overviewLabel: 'Resumen',
+        scopeLabel: 'Alcance',
+        copiedToast: 'Email copiado: delfinarios931@gmail.com'
+      }
+    };
+
+    const projectsData = [
+      {
+        id: 'dimension-product-dfm',
+        num: '01',
+        featured: true,
+        categories: ['product'],
+        year: '2024 – 2025',
+        client: { en: 'DIMENSION', es: 'DIMENSION' },
+        title: {
+          en: 'DIMENSION — Product Development & DFM',
+          es: 'DIMENSION — Producto y Adaptación DFM'
+        },
+        summary: {
+          en: 'End-to-end physical product design and technical development spanning B2C 3D-printed lighting, custom B2B clinical hardware in PLA, and an injection-molding transition study in China.',
+          es: 'Diseño y desarrollo integral de productos físicos: línea de iluminación B2C impresa en 3D, equipamiento modular B2B en PLA y transición a molde de inyección en China.'
+        },
+        scope: {
+          en: ['Industrial Design', '3D Modeling (Rhino / Fusion)', 'Additive Prototyping', 'Injection Molding DFM', 'Technical Documentation'],
+          es: ['Diseño Industrial', 'Modelado 3D (Rhino / Fusion)', 'Prototipado Aditivo', 'DFM / Inyección', 'Documentación Técnica']
+        },
+        tags: {
+          en: ['Product & 3D', 'DFM / Tooling', 'B2B & B2C'],
+          es: ['Producto & 3D', 'DFM / Matricería', 'B2B y B2C']
+        },
+        heroImage: 'images/01-dim-hero.jpg',
+        detailImage: 'images/01-dim-detail.jpg',
+        heroHint: { en: 'HERO: BOMB LAMP / PRODUCT LINE', es: 'PORTADA: LÁMPARA BOMBA / LÍNEA' },
+        detailHint: { en: 'DETAIL: FAN INJECTION CAD', es: 'DETALLE: PLANO ABANICO INYECCIÓN' },
+        steps: [
+          {
+            title: { en: '01 / Fan — Injection Molding Transition (China Tooling)', es: '01 / Abanico — Transición a Molde de Inyección (China)' },
+            body: {
+              en: 'Scaled Dimension’s best-selling folding fan from 3D printing toward mass injection molding in China. Engineered full manufacturing documentation—component breakdown (10 wings, sliding mechanism, rivet pin), section views, and draft angles. A production mold was fabricated and sampled; first-article trials exposed critical constraints in ultra-thin wall sections (0.5–0.7 mm) and assembly complexity, halting serial production while consolidating hands-on tooling experience.',
+              es: 'Proyecto de escalado del abanico más vendido de la marca desde impresión 3D hacia inyección seriada en China. Se desarrolló la documentación técnica completa (despiece de 10 alas, mecanismo deslizante y perno, cortes y ángulos de desmolde). Se fabricó el molde y se realizaron las primeras muestras, evidenciando limitaciones críticas en espesores muy finos (0,5–0,7 mm) y complejidad de ensamble, frenando la producción final pero consolidando aprendizaje real en matricería.'
+            },
+            media: [
+              { src: 'images/01-dim-fan-plans.jpg', aspect: '4/3', hint: 'FAN RENDER & OVERVIEW' },
+              { src: 'images/01-dim-fan-cad.jpg', aspect: '4/3', hint: '10 WINGS & MECHANISM BREAKDOWN' },
+              { src: 'images/01-dim-fan-3.jpg', aspect: '4/3', hint: 'SECTION VIEWS & TOLERANCES' }
+            ]
+          },
+          {
+            title: { en: '02 / Lab Storage Racks — Custom B2B Hardware', es: '02 / Racks de Laboratorio — Hardware B2B a Medida' },
+            body: {
+              en: 'Custom modular storage racks 3D-printed in PLA to replace heavy, corroded iron racks inside a clinical laboratory. Designed for tool-free assembly, stackability, and exact dimensional fit inside cooling units holding standard clinical specimen jars. Physical prototypes were iterated across versions (V2–V5) to validate tolerances, handling, and fridge capacity.',
+              es: 'Racks modulares diseñados e impresos en 3D en PLA para reemplazar estructuras metálicas pesadas y oxidadas en un laboratorio clínico. Pensados para ser livianos, apilables y de encastre simple, optimizando la capacidad exacta dentro de heladeras para frascos estándar de muestras clínicas, validados mediante iteraciones físicas (V2–V5).'
+            },
+            media: [
+              { src: 'images/01-dim-racks-proto.jpg', aspect: '4/3', hint: 'V2–V5 PROTOTYPE ITERATIONS' },
+              { src: 'images/01-dim-racks-render.jpg', aspect: '4/3', hint: 'FRIDGE / COOLER FIT TEST' },
+              { src: 'images/01-dim-racks-3.jpg', aspect: '4/3', hint: 'STACKABLE RACK RENDER 01' },
+              { src: 'images/01-dim-racks-4.jpg', aspect: '4/3', hint: 'SINGLE MODULE RENDER 02' }
+            ]
+          },
+          {
+            title: { en: '03 / 3D-Printed Lighting Collection & Custom Objects', es: '03 / Línea de Iluminación 3D y Desarrollos a Medida' },
+            body: {
+              en: 'Design and additive engineering of Dimension’s B2C lighting line—led by the Bomb Lamp, a product designed entirely to be 3D printed with zero external hardware (requiring only the LED bulb), which became the brand’s #1 top-selling product. Complemented by organic and faceted lamps as well as custom client commissions such as the illuminated sign for Resu En Vivo on Luzu TV.',
+              es: 'Diseño e ingeniería aditiva de la línea de iluminación B2C de Dimension —liderada por la Lámpara Bomba, un desarrollo pensado íntegramente para fabricarse en impresión 3D sin herrajes externos (solo requiere la lámpara LED), que se convirtió en el producto #1 más vendido de la marca. Completada con lámparas orgánicas/facetadas y desarrollos para clientes a medida como el cartel luminoso para Resu En Vivo de Luzu TV.'
+            },
+            media: [
+              { src: 'images/01-dim-lamps.jpg', aspect: '4/3', hint: 'BOMB LAMP CAD & EXPLODED VIEW' },
+              { src: 'images/01-dim-lamps-2.jpg', aspect: '4/3', hint: 'BOMB LAMP REAL LIT PHOTOS' },
+              { src: 'images/01-dim-lamps-3.jpg', aspect: '4/3', hint: 'FLUTED & PENCIL LAMPS' },
+              { src: 'images/01-dim-lamps-4.jpg', aspect: '4/3', hint: 'ORGANIC SPIRAL LAMP' },
+              { src: 'images/01-dim-resu.jpg', aspect: '4/3', hint: 'RESU SIGN SKETCH & PRODUCT' },
+              { src: 'images/01-dim-resu-2.jpg', aspect: '4/3', hint: 'RESU EN VIVO — LUZU TV SET' }
+            ]
+          }
+        ],
+        gallery: {
+          title: { en: 'Other Designed Products', es: 'Otros Productos Diseñados' },
+          subtitle: {
+            en: 'Additional custom 3D-printed objects, client prototypes, and functional pieces developed at Dimension.',
+            es: 'Otros objetos impresos en 3D, prototipos para clientes y piezas funcionales desarrolladas en Dimension.'
+          },
+          items: [
+            { src: 'images/01-dim-gal-1.jpg', hint: 'PRODUCT 01' },
+            { src: 'images/01-dim-gal-2.jpg', hint: 'PRODUCT 02' },
+            { src: 'images/01-dim-gal-3.jpg', hint: 'PRODUCT 03' },
+            { src: 'images/01-dim-gal-4.jpg', hint: 'PRODUCT 04' },
+            { src: 'images/01-dim-gal-5.jpg', hint: 'PRODUCT 05' },
+            { src: 'images/01-dim-gal-6.jpg', hint: 'PRODUCT 06' }
+          ]
+        }
+      },
+      {
+        id: 'biosync-capsule',
+        num: '02',
+        featured: false,
+        categories: ['product', 'brand'],
+        year: '2026 (Concept)',
+        client: { en: 'Concept Study', es: 'Caso de Estudio Conceptual' },
+        title: {
+          en: 'BIO-SYNC CAPSULE — Skincare Packaging & 3D',
+          es: 'BIO-SYNC CAPSULE — Envases 3D y Skincare'
+        },
+        summary: {
+          en: 'Design of five skincare vessels (Glow Mist, Serum, Eye Balm, Mask, Lip Balm) combining 3D modeling in Rhino, material exploration in recycled glass and aluminum, and mono-material rPET packaging.',
+          es: 'Diseño de cinco envases para skincare (Glow Mist, Serum, Eye Balm, Mask, Lip Balm) uniendo modelado 3D en Rhino, exploración de materiales en vidrio/aluminio reciclado y un packaging rPET mono-material.'
+        },
+        scope: {
+          en: ['3D Container Modeling (Rhino)', 'Product Family Ergonomics', 'CMF & Sustainability', 'Secondary Packaging Dieline', 'Brand Identity & Art Direction'],
+          es: ['Modelado 3D de Envases (Rhino)', 'Ergonomía de Línea', 'CMF y Sustentabilidad', 'Troquel Packaging Secundario', 'Identidad y Dirección Visual']
+        },
+        tags: {
+          en: ['Product & 3D', 'Brand & Communication', 'Concept'],
+          es: ['Producto & 3D', 'Marca & Comunicación', 'Concepto']
+        },
+        heroImage: 'images/02-biosync-hero.jpg',
+        detailImage: 'images/02-biosync-detail.jpg',
+        heroHint: { en: 'HERO: 5-SKU FAMILY LINEUP', es: 'PORTADA: LÍNEA COMPLETA 5 SKUs' },
+        detailHint: { en: 'DETAIL: WATER / STONE VISUAL', es: 'DETALLE: VISUAL AGUA / PIEDRA' },
+        steps: [
+          {
+            title: { en: '01 / Concept & Curve-Driven 3D Architecture', es: '01 / Concepto y Arquitectura 3D en Rhino' },
+            body: {
+              en: 'Following a trend analysis, the visual universe was created by merging three pillars: Metallic Minimalism, Sensory Luxury, and Sustainable Design. First, the vessels were modeled in Rhinoceros 3D using cross-sections generated along a shared guiding curve—achieving softly asymmetrical silhouettes that optimize grip and formal coherence across the entire line.',
+              es: 'Luego de un análisis de tendencias se creó el universo visual, donde se fusionan los ejes: Minimalismo Metálico, Lujo Sensorial y Diseño Sustentable. Primero se modelaron los envases en Rhinoceros 3D mediante secciones generadas sobre una línea guía compartida, logrando siluetas suavemente asimétricas que optimizan el agarre y la coherencia formal de toda la línea.'
+            },
+            media: [
+              { src: 'images/02-biosync-rhino.jpg', aspect: '4/3', hint: 'RHINO CURVES & GUIDING LINE' },
+              { src: 'images/02-biosync-moodboard.jpg', aspect: '4/3', hint: 'MOODBOARD & PALETTE' },
+              { src: 'images/02-biosync-skus.jpg', aspect: '4/3', hint: '5 SKUs FAMILY OVERVIEW' }
+            ]
+          },
+          {
+            title: { en: '02 / Material Exploration', es: '02 / Exploración de Materialidad' },
+            body: {
+              en: 'Frosted olive-green recycled glass vessels with direct-to-glass screen printing (eliminating paper labels) paired with recycled aluminum closures. For secondary packaging, a structural folding carton dieline was designed in frosted rPET—a recyclable mono-material outer box that protects the bottle while subtly revealing its silhouette inside.',
+              es: 'Frascos en vidrio reciclado esmerilado verde oliva con impresión directa sobre vidrio (eliminando etiquetas de papel) y tapas de aluminio reciclado. Para el empaque secundario se diseñó un troquel plegadizo en rPET esmerilado: un estuche mono-material reciclable que protege el envase y deja entrever su forma interior.'
+            },
+            media: [
+              { src: 'images/02-biosync-dieline.jpg', aspect: '4/3', hint: 'rPET FOLDING BOX DIELINE' },
+              { src: 'images/02-biosync-carton.jpg', aspect: '4/3', hint: 'TRANSLUCENT FROSTED BOX RENDER' }
+            ]
+          },
+          {
+            title: { en: '03 / Product Visualization & Sensory Storytelling', es: '03 / Visualización de Producto y Narrativa Sensorial' },
+            body: {
+              en: 'Built studio-grade product visualizations exploring stone, water, and brushed metal backdrops alongside tactile skin-application scenes to communicate a simplified, intentional daily skincare ritual.',
+              es: 'Desarrollo de visualizaciones de producto explorando piedra, agua y metal cepillado junto a escenas de aplicación sobre la piel para comunicar un ritual diario simplificado e intencional.'
+            },
+            media: [
+              { src: 'images/02-biosync-editorial1.jpg', aspect: '4/3', hint: 'STONE & ALUMINUM PLINTHS' },
+              { src: 'images/02-biosync-editorial2.jpg', aspect: '4/3', hint: 'WATER DROPLETS MACRO' },
+              { src: 'images/02-biosync-editorial3.jpg', aspect: '4/3', hint: 'IN-HAND SCALE' },
+              { src: 'images/02-biosync-editorial4.jpg', aspect: '4/3', hint: 'SKIN APPLICATION' }
+            ]
+          }
+        ],
+        video: {
+          src: 'images/02-biosync-video.mp4',
+          title: { en: 'Product Motion & Campaign Reel', es: 'Video de Producto y Campaña' },
+          hint: { en: 'VIDEO: BIO-SYNC CAMPAIGN / 3D MOTION', es: 'VIDEO: BIO-SYNC CAMPAÑA / ANIMACIÓN 3D' }
+        }
+      },
+      {
+        id: 'chess-3d',
+        num: '03',
+        featured: false,
+        categories: ['product', 'brand'],
+        year: '2024 – 2025',
+        client: { en: 'DIMENSION', es: 'DIMENSION' },
+        title: {
+          en: 'CHESS 3D — Portable Magnetic Set',
+          es: 'CHESS 3D — Set Magnético Portátil'
+        },
+        summary: {
+          en: 'A 160 × 160 mm magnetic travel chess set where the board itself doubles as the storage box lid—featuring geometric pieces engineered for support-free vertical 3D printing.',
+          es: 'Ajedrez magnético portátil de 160 × 160 mm donde el tablero funciona como tapa de su propia caja, con piezas geométricas optimizadas para impresión 3D sin soportes.'
+        },
+        scope: {
+          en: ['3D Product Design (Rhino)', 'Support-Free DFAM', 'Technical Drawings', 'KeyShot Rendering', 'Conceptual Packaging & Visuals'],
+          es: ['Diseño de Producto 3D (Rhino)', 'DFAM Sin Soportes', 'Planos Técnicos', 'Renderizado KeyShot', 'Packaging Conceptual y Visuales']
+        },
+        tags: {
+          en: ['Product & 3D', 'Brand & Communication', 'DFAM'],
+          es: ['Producto & 3D', 'Marca & Comunicación', 'DFAM']
+        },
+        heroImage: 'images/03-chess-hero.jpg',
+        detailImage: 'images/03-chess-detail.jpg',
+        heroHint: { en: 'HERO: PORTABLE CHESS RENDER / PHOTO', es: 'PORTADA: RENDER / FOTO MINI CHESS' },
+        detailHint: { en: 'DETAIL: 6 3D-PRINTED SILVER PIECES', es: 'DETALLE: 6 PIEZAS IMPRESAS EN PLATA' },
+        steps: [
+          {
+            title: { en: '01 / Self-Contained Board-as-Lid Architecture', es: '01 / Arquitectura Autoportante Tablero-Tapa' },
+            body: {
+              en: 'Traditional travel chess sets are bulky or visually dated. MiniChess integrates all 32 pieces inside a compact 160 × 160 mm 3D-printed enclosure where the playing board itself acts as the sliding/fitted lid, featuring a recessed finger notch for effortless opening.',
+              es: 'Los ajedreces de viaje tradicionales suelen ser incómodos o poco estéticos. MiniChess integra todas las piezas dentro de una caja compacta de 160 × 160 mm impresa en 3D donde el propio tablero funciona como tapa de cierre, con calado frontal para apertura.'
+            },
+            media: [
+              { src: 'images/03-chess-grid.jpg', aspect: '4/3', hint: '160x160MM BOARD & ELEVATION' },
+              { src: 'images/03-chess-tray.jpg', aspect: '4/3', hint: 'BOARD-AS-LID RENDER' }
+            ]
+          },
+          {
+            title: { en: '02 / Geometric Simplification & Support-Free Engineering', es: '02 / Síntesis Geométrica e Ingeniería Sin Soportes' },
+            body: {
+              en: 'Each piece (30 mm max height, 11 mm base) was geometrically abstracted from classic Staunton silhouettes—preserving instant recognizability across King, Queen, Bishop, Knight, Rook, and Pawn—while angling walls for clean, support-free vertical FDM printing and incorporating a bottom recess for magnet press-fitting.',
+              es: 'Cada pieza (30 mm altura máx., 11 mm base) fue sintetizada a partir de la silueta clásica manteniendo lectura inmediata de Rey, Reina, Alfil, Caballo, Torre y Peón, con pendientes calculadas para impresión FDM vertical sin soportes y cavidad inferior para alojar el imán.'
+            },
+            media: [
+              { src: 'images/03-chess-pieces-cad.jpg', aspect: '4/3', hint: 'CLASSIC VS GEOMETRIC OVERLAY' },
+              { src: 'images/03-chess-magnet.jpg', aspect: '4/3', hint: 'DIMENSIONS & MAGNET RECESS' }
+            ]
+          },
+          {
+            title: { en: '03 / Physical 3D Print & Conceptual Packaging', es: '03 / Prototipo Físico 3D y Propuesta de Packaging' },
+            body: {
+              en: 'Iterative tolerance testing in Rhino led to physical 3D-printed sets in matte black and metallic silver, paired with a conceptual outer rigid box proposal (Chess 3D) and campaign visuals ("Your game, anywhere").',
+              es: 'Las pruebas de tolerancia en Rhino derivaron en sets físicos impresos en negro mate y plata metálico, acompañados de una propuesta conceptual de caja rígida exterior (Chess 3D) y gráficas de campaña ("Your game, anywhere").'
+            },
+            media: [
+              { src: 'images/03-chess-real.jpg', aspect: '4/3', hint: 'FINAL 3D PRINTED SET' },
+              { src: 'images/03-chess-real-2.jpg', aspect: '4/3', hint: 'CLOSE-UP FDM TEXTURE' },
+              { src: 'images/03-chess-pack-concept.jpg', aspect: '4/3', hint: 'CONCEPTUAL OUTER BOX' },
+              { src: 'images/03-chess-campaign.jpg', aspect: '4/3', hint: 'CAMPAIGN GRAPHICS' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'doma-leather',
+        num: '04',
+        featured: false,
+        categories: ['brand'],
+        year: '2026 – Present',
+        client: { en: 'DOMA Leather', es: 'DOMA Leather' },
+        title: {
+          en: 'DOMA LEATHER — Campaigns & Brand Systems',
+          es: 'DOMA LEATHER — Campañas y Sistemas Visuales'
+        },
+        summary: {
+          en: 'Visual communication and brand design for a contemporary leather brand—translating physical collections into seasonal universes (FW26 Street Archetypes, SS27 Indómita), AI-expanded imagery, and retail activations.',
+          es: 'Comunicación visual y diseño de marca para firma contemporánea de cuero: desarrollo de universos de temporada (FW26 Street Archetypes, SS27 Indómita), fusión foto + IA e identidad de eventos.'
+        },
+        scope: {
+          en: ['Seasonal Visual Identity', 'Campaign Art Direction', 'AI-Assisted Visual Expansion', 'Lookbooks & E-commerce', 'Event & Retail Branding'],
+          es: ['Identidad de Temporada', 'Dirección Visual de Campaña', 'Expansión Visual con IA', 'Lookbooks y E-commerce', 'Branding de Eventos y Retail']
+        },
+        tags: {
+          en: ['Brand & Communication', 'Fashion', 'AI Workflows'],
+          es: ['Marca & Comunicación', 'Moda', 'Flujos con IA']
+        },
+        heroImage: 'images/04-doma-hero.jpg',
+        detailImage: 'images/04-doma-detail.jpg',
+        heroHint: { en: 'HERO: FW26 PRINTED LOOKBOOK / CAMPAIGN', es: 'PORTADA: LOOKBOOK FW26 / CAMPAÑA' },
+        detailHint: { en: 'DETAIL: SS27 INDÓMITA LEATHER & TYPE', es: 'DETALLE: SS27 INDÓMITA CUERO Y TIPO' },
+        steps: [
+          {
+            title: { en: '01 / FW26 — Street Archetypes (Editorial & AI Narrative)', es: '01 / FW26 — Street Archetypes (Editorial e IA)' },
+            body: {
+              en: 'Developed visual communication exploring the dialogue between urban architecture, brutalist furniture, and timeless leather silhouettes. Combined original campaign photography with AI-generated imagery to expand architectural settings across printed lookbooks, e-commerce, and social channels.',
+              es: 'Desarrollo de comunicación visual vinculando arquitectura urbana, mobiliario brutalista y prendas atemporales de cuero. Se integró fotografía original de campaña con imágenes generadas por IA para expandir entornos espaciales en lookbooks impresos, tienda online y redes.'
+            },
+            media: [
+              { src: 'images/04-doma-fw26-1.jpg', aspect: '4/3', hint: 'FW26 PRINTED POSTER & STREET' },
+              { src: 'images/04-doma-fw26-2.jpg', aspect: '4/3', hint: 'FW26 AI EXPANSION & FEED' },
+              { src: 'images/04-doma-fw26-3.jpg', aspect: '4/3', hint: 'FW26 LOOKBOOK & E-COMMERCE' }
+            ]
+          },
+          {
+            title: { en: '02 / SS27 — Indómita (Concept-to-Universe Identity)', es: '02 / SS27 — Indómita (Universo de Temporada)' },
+            blocks: [
+              {
+                body: {
+                  en: "INDÓMITA is the Spring/Summer 2027 collection by DOMA, built around a sense of freedom, strength, and natural expression.\n\nThe project explores the translation of a collection's conceptual identity into a cohesive visual language, developing a graphic universe that connects the campaign, brand communication, and digital experience.\n\nFrom the initial concept to the final applications, the goal was to create a distinctive visual identity that reflects the spirit of the collection while remaining consistent with DOMA's brand DNA.",
+                  es: "INDÓMITA es la colección Primavera/Verano 2027 de DOMA, construida en torno a una sensación de libertad, fuerza y expresión natural.\n\nEl proyecto explora la traducción de la identidad conceptual de una colección hacia un lenguaje visual coherente, desarrollando un universo gráfico que conecta la campaña, la comunicación de marca y la experiencia digital.\n\nDesde el concepto inicial hasta las aplicaciones finales, el objetivo fue crear una identidad visual distintiva que refleje el espíritu de la colección manteniéndose fiel al ADN de DOMA."
+                },
+                media: [
+                  { src: 'images/04-doma-ss27-1.jpg', aspect: '4/3', hint: 'INDÓMITA CONCEPT & LOGO 01' },
+                  { src: 'images/04-doma-ss27-2.jpg', aspect: '4/3', hint: 'INDÓMITA CAMPAIGN 02' },
+                  { src: 'images/04-doma-ss27-3.jpg', aspect: '4/3', hint: 'INDÓMITA UNIVERSE 03' }
+                ]
+              },
+              {
+                body: {
+                  en: "The visual universe draws inspiration from nature, organic textures, raw materials, and the contrast between strength and delicacy.\n\nThrough a balance of minimalism, expressive imagery, and carefully selected typography, the identity translates the essence of INDÓMITA into a visual language that feels natural, bold, and refined.",
+                  es: "El universo visual toma inspiración de la naturaleza, las texturas orgánicas, los materiales nobles y el contraste entre fuerza y delicadeza.\n\nMediante un equilibrio entre minimalismo, imágenes expresivas y una selección tipográfica cuidada, la identidad traduce la esencia de INDÓMITA en un lenguaje visual natural, audaz y refinado."
+                },
+                media: [
+                  { src: 'images/04-doma-ss27-4.jpg', aspect: '4/3', hint: 'PALETTE & RAW TEXTURES' },
+                  { src: 'images/04-doma-ss27-5.jpg', aspect: '4/3', hint: 'LEATHER & TYPOGRAPHY CONTRAST' }
+                ]
+              },
+              {
+                body: {
+                  en: "The identity was developed across multiple touchpoints, creating a consistent visual experience throughout the collection's communication.\n\nThe project included the design and adaptation of graphic assets for digital platforms, campaign materials, editorial content, and brand communication, ensuring a cohesive identity across every application.",
+                  es: "La identidad se desarrolló en múltiples puntos de contacto, generando una experiencia visual consistente a lo largo de toda la comunicación de la colección.\n\nEl proyecto incluyó el diseño y la adaptación de piezas gráficas para plataformas digitales, materiales de campaña, contenido editorial y comunicación de marca, asegurando coherencia visual en cada aplicación."
+                },
+                media: [
+                  { src: 'images/04-doma-ss27-6.jpg', aspect: '4/3', hint: 'DIGITAL TOUCHPOINT 01' },
+                  { src: 'images/04-doma-ss27-7.jpg', aspect: '4/3', hint: 'EDITORIAL APPLICATION 02' },
+                  { src: 'images/04-doma-ss27-8.jpg', aspect: '4/3', hint: 'CAMPAIGN ROLLOUT 03' },
+                  { src: 'images/04-doma-ss27-9.jpg', aspect: '4/3', hint: 'SOCIAL & BRAND ASSETS 04' }
+                ]
+              }
+            ]
+          },
+          {
+            title: { en: '03 / Brand Events & Pop-Up Experiences', es: '03 / Eventos de Marca y Pop-Ups' },
+            body: {
+              en: 'Designed dedicated identities and physical/digital touchpoints for retail activations: DOMA at The Meeting (Montevideo), Feria DOMA (shopping bags, A-frame street stands, bus-stop posters, technical jacket drawings), and Pop Up Palacio Alcorta with Romero & Vazquier.',
+              es: 'Diseño de identidades específicas y piezas físicas/digitales para activaciones: DOMA at The Meeting (Montevideo), Feria DOMA (bolsas, caballetes, vía pública e ilustración técnica de prenda) y Pop Up Palacio Alcorta junto a Romero y Vazquier.'
+            },
+            media: [
+              { src: 'images/04-doma-events-1.jpg', aspect: '4/3', hint: 'DOMA AT THE MEETING (MONTEVIDEO)' },
+              { src: 'images/04-doma-events-2.jpg', aspect: '4/3', hint: 'FERIA DOMA BAGS & SIGNAGE' },
+              { src: 'images/04-doma-events-3.jpg', aspect: '4/3', hint: 'POP UP PALACIO ALCORTA' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'dimension-brand-pack',
+        num: '05',
+        featured: false,
+        categories: ['brand'],
+        year: '2024 – 2025',
+        client: { en: 'DIMENSION', es: 'DIMENSION' },
+        title: {
+          en: 'DIMENSION — Brand Identity & Packaging',
+          es: 'DIMENSION — Identidad y Packaging'
+        },
+        summary: {
+          en: 'Brand identity refresh, box quality & graphic redesign ("Llegó tu aliado"), vendor sourcing, press proofing, and product launch campaigns.',
+          es: 'Actualización de identidad visual, rediseño gráfico y de calidad de cajas ("Llegó tu aliado"), búsqueda de presupuestos, pruebas de imprenta y campañas.'
+        },
+        scope: {
+          en: ['Brand Identity Refresh', 'Packaging Graphic Redesign', 'Supplier Sourcing & Proofing', 'Sticker & Collateral System', 'Product Campaigns'],
+          es: ['Actualización de Identidad', 'Rediseño Gráfico de Packaging', 'Proveedores y Pruebas de Imprenta', 'Sistema de Stickers y QR', 'Campañas de Producto']
+        },
+        tags: {
+          en: ['Brand & Communication', 'Packaging Production'],
+          es: ['Marca & Comunicación', 'Producción Packaging']
+        },
+        heroImage: 'images/05-dimbrand-hero.jpg',
+        detailImage: 'images/05-dimbrand-detail.jpg',
+        heroHint: { en: 'HERO: BLACK BOX "LLEGÓ TU ALIADO" + TAPE', es: 'PORTADA: CAJA "LLEGÓ TU ALIADO" + CINTA' },
+        detailHint: { en: 'DETAIL: D LOGO GRID & STATIONERY', es: 'DETALLE: GRILLA LOGO D Y PAPELERÍA' },
+        steps: [
+          {
+            title: { en: '01 / Identity Refresh & Visual Grid', es: '01 / Actualización de Identidad y Grilla' },
+            body: {
+              en: 'Modernized Dimension’s geometric wordmark and D monogram construction grid, introducing an orange accent inspired by 3D-printing hardware alongside a crisp monochrome base, brand manual, and warmer client tone of voice.',
+              es: 'Modernización del isotipo geométrico (D) y sistema tipográfico, sumando un acento naranja inspirado en impresoras 3D sobre base monocromática limpia, manual de marca y un tono de voz más cercano.'
+            },
+            media: [
+              { src: 'images/05-dimbrand-grid.jpg', aspect: '4/3', hint: 'LOGO GRID & HARDWARE PALETTE' },
+              { src: 'images/05-dimbrand-cards.jpg', aspect: '4/3', hint: 'BUSINESS CARDS & POSTERS' }
+            ]
+          },
+          {
+            title: { en: '02 / Packaging Quality Upgrade & Supplier Management', es: '02 / Rediseño de Caja y Gestión con Proveedores' },
+            body: {
+              en: 'Led the quality and graphic redesign of Dimension’s product and shipping boxes ("Llegó tu aliado" / "Hola, llegué!" tape) to elevate unboxing. Managed production end-to-end: sourcing print quotes, preparing print-ready files, reviewing press proofs, and coordinating stickers and QR inserts.',
+              es: 'Lideré el rediseño de calidad y gráfica de las cajas de envío y producto ("Llegó tu aliado" / cinta "Hola, llegué!"). Gestión completa: búsqueda de presupuestos, armado de originales, revisión de pruebas de imprenta, stickers troquelados y tarjetas QR.'
+            },
+            media: [
+              { src: 'images/05-dimbrand-boxes.jpg', aspect: '4/3', hint: 'OPEN BLACK BOX & FOAM INSERT' },
+              { src: 'images/05-dimbrand-tape.jpg', aspect: '4/3', hint: 'PRINTED TAPE "HOLA, LLEGUÉ!"' },
+              { src: 'images/05-dimbrand-stickers.jpg', aspect: '4/3', hint: 'DIE-CUT STICKERS & QR COLLATERAL' }
+            ]
+          },
+          {
+            title: { en: '03 / Selected Product Campaigns', es: '03 / Campañas de Producto Seleccionadas' },
+            body: {
+              en: 'Art direction and commercial launch graphics highlighting product colorways and seasonal drops across e-commerce and social channels.',
+              es: 'Dirección visual y gráficas comerciales destacando variantes de color y lanzamientos en tienda online y redes sociales.'
+            },
+            media: [
+              { src: 'images/05-dimbrand-campaigns.jpg', aspect: '4/3', hint: 'FAN COLORWAYS CAMPAIGN 01' },
+              { src: 'images/05-dimbrand-campaigns-2.jpg', aspect: '4/3', hint: 'FAN COLORWAYS CAMPAIGN 02' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'moi-thesis-backpack',
+        num: '06',
+        featured: false,
+        categories: ['product'],
+        year: '2022',
+        client: { en: 'UADE Team Thesis', es: 'Tesis Grupal UADE' },
+        title: {
+          en: 'MOÏ — Adaptive Carry-On Backpack',
+          es: 'MOÏ — Mochila Adaptable de Cabina'
+        },
+        summary: {
+          en: 'Co-developed modular carry-on backpack (22L / 30L / 40L) engineered around 45 × 35 × 25 cm airline cabin limits—validated via 1:1 foam mockups and a Cordura physical prototype.',
+          es: 'Mochila modular de cabina co-desarrollada (22L / 30L / 40L) bajo medidas aéreas de 45 × 35 × 25 cm, validada con maqueta 1:1 y prototipo funcional en Cordura.'
+        },
+        scope: {
+          en: ['Co-developed Industrial Thesis', 'User & Airline Research', '1:1 Foam Mockup & Prototyping', 'Artisan Cordura Fabrication', 'Brand & Case Curation'],
+          es: ['Tesis Grupal Diseño Industrial', 'Investigación Usuario y Cabina', 'Maquetado 1:1 en Telgopor', 'Fabricación con Artesano Cordura', 'Identidad y Curaduría del Caso']
+        },
+        tags: {
+          en: ['Product & 3D', 'Soft Goods', 'Thesis'],
+          es: ['Producto & 3D', 'Accesorios', 'Tesis']
+        },
+        heroImage: 'images/06-moi-hero.jpg',
+        detailImage: 'images/06-moi-detail.jpg',
+        heroHint: { en: 'HERO: STUDIO SHOT BLACK BACKPACK', es: 'PORTADA: FOTO ESTUDIO MOCHILA NEGRA' },
+        detailHint: { en: 'DETAIL: LIFESTYLE TRAVEL / TOUR / WORK', es: 'DETALLE: USO TRAVEL / TOUR / WORK' },
+        steps: [
+          {
+            title: { en: '01 / Low-Cost Travel Problem & 3-Mode Solution', es: '01 / Problemática Low-Cost y Solución en 3 Modos' },
+            body: {
+              en: 'Driven by the ~40% surge in low-cost airlines and shorter 2–4 day trips, travelers flying without checked baggage need one piece that complies with strict cabin sizes (45 × 35 × 25 cm / 10–12 kg) while adapting across transit and daily use: 22L (Tour · Work), 30L (Travel · Work), and 40L (Full Travel).',
+              es: 'Ante el crecimiento (~40%) de aerolíneas low-cost y viajes cortos de 2 a 4 días, quienes viajan sin despachar equipaje necesitan una única solución bajo medidas de cabina (45 × 35 × 25 cm / 10–12 kg) que se adapte al uso: 22L (Tour · Work), 30L (Travel · Work) y 40L (Travel completo).'
+            },
+            media: [
+              { src: 'images/06-moi-modes.jpg', aspect: '16/8', hint: '22L / 30L / 40L MODULAR SILHOUETTES' }
+            ]
+          },
+          {
+            title: { en: '02 / Sketching, 1:1 Foam Mockup & Artisan Prototyping', es: '02 / Bocetos, Maqueta 1:1 y Desarrollo con Artesano' },
+            body: {
+              en: 'Over 12 pages of sketching explored openings and modularity before building a 1:1 foam-and-fabric mockup to validate real volume and ergonomics. Partnering with a leathergoods artisan to fabricate the functional Cordura prototype posed key sewing-sequence challenges, iterating the internal garment compressor (+20% usable packing space). Target serial production specs: water-resistant high-denier Cordura, molded EVA back panel, PP internal frame sheet, and YKK/aluminum hardware.',
+              es: 'Más de 12 láminas de bocetos exploraron aperturas y módulos antes de validar volumen y ergonomía con una maqueta 1:1 en telgopor forrado. La confección en Cordura junto a un artesano marroquinero implicó iterar la secuencia constructiva y el compresor interior (+20% capacidad útil). Especificación proyectada para serie: Cordura hidrorepelente, espalda EVA termoformada, lámina rígida PP y herrajes YKK/aluminio.'
+            },
+            media: [
+              { src: 'images/06-moi-sketches.jpg', aspect: '4/3', hint: 'SKETCH EXPLORATION 01' },
+              { src: 'images/06-moi-sketches-2.jpg', aspect: '4/3', hint: 'FINAL TECHNICAL SKETCH 02' },
+              { src: 'images/06-moi-mockup.jpg', aspect: '4/3', hint: '1:1 FOAM MOCKUP TEST' },
+              { src: 'images/06-moi-mockup-2.jpg', aspect: '4/3', hint: 'INTERNAL DIVIDER & HARDWARE' }
+            ]
+          },
+          {
+            title: { en: '03 / Usability Details & Brand Identity', es: '03 / Detalles Funcionales e Identidad MOÏ' },
+            body: {
+              en: 'Features full clamshell opening, top passport pocket, independent rear laptop sleeve, detachable front toiletry pouch, separate bottom shoe compartment, dual carry handles, and breathable double-knit back panel—integrated under the MOÏ (Travel | Tour | Work) visual identity.',
+              es: 'Incluye apertura total tipo valija, bolsillo superior rápido, compartimento trasero para notebook, neceser frontal desmontable, acceso inferior para calzado, doble agarre y espalda ergonómica transpirable—unificado bajo el sistema de marca MOÏ (Travel | Tour | Work).'
+            },
+            media: [
+              { src: 'images/06-moi-features.jpg', aspect: '4/3', hint: 'CLAMSHELL & QUICK ACCESS' },
+              { src: 'images/06-moi-features-2.jpg', aspect: '4/3', hint: 'DETACHABLE POUCH & COMPRESSION' },
+              { src: 'images/06-moi-features-3.jpg', aspect: '4/3', hint: 'ERGONOMIC BACK & HANDLES' },
+              { src: 'images/06-moi-brand.jpg', aspect: '4/3', hint: 'MOÏ LOGO GRID & CONTEXT' }
+            ]
+          }
+        ],
+        gallery: {
+          layout: 'full',
+          eyebrow: { en: 'IN CONTEXT', es: 'EN CONTEXTO' },
+          title: { en: 'Travel · Tour · Work', es: 'Travel · Tour · Work' },
+          subtitle: {
+            en: 'MOÏ adapting seamlessly across airport transit, outdoor exploration, and daily urban routines.',
+            es: 'MOÏ adaptándose sin fricción entre traslados en aeropuerto, aventura al aire libre y rutinas urbanas.'
+          },
+          items: [
+            { src: 'images/06-moi-context-1.jpg', aspect: '16 / 8.5', hint: 'FULL-WIDTH CONTEXT 01 — TRAVEL & TOUR' },
+            { src: 'images/06-moi-context-2.jpg', aspect: '16 / 8.5', hint: 'FULL-WIDTH CONTEXT 02 — AIRPORT & WORK' }
+          ]
+        },
+        externalLink: {
+          url: 'https://canva.link/hfgks6pqt7v4zu0',
+          label: {
+            en: 'View Full Presentation ↗',
+            es: 'Ver Presentación Completa ↗'
+          }
+        }
+      }
+    ];
+
+    const capabilitiesData = [
+      {
+        num: '01',
+        title: { en: 'Product & 3D Development', es: 'Producto & Desarrollo 3D' },
+        desc: {
+          en: 'End-to-end physical product design, CAD modeling (Rhino, Fusion 360), KeyShot rendering, 3D-printed prototyping, and injection molding adaptation (DFM).',
+          es: 'Diseño integral de producto físico, modelado CAD (Rhino, Fusion 360), renderizado KeyShot, prototipado 3D y adaptación a molde de inyección (DFM).'
+        }
+      },
+      {
+        num: '02',
+        title: { en: 'Brand & Visual Systems', es: 'Marca & Sistemas Visuales' },
+        desc: {
+          en: 'Visual identity, seasonal fashion concepts, campaign art direction, AI-expanded photography, and commercial e-commerce assets.',
+          es: 'Identidad visual, conceptos de temporada en moda, dirección estética de campañas, fotografía expandida con IA y visuales e-commerce.'
+        }
+      },
+      {
+        num: '03',
+        title: { en: 'Packaging & Production', es: 'Packaging & Producción' },
+        desc: {
+          en: 'Structural container concepts, secondary dielines, materiality selection (CMF), vendor quoting, press proofs, and supplier coordination.',
+          es: 'Conceptualización de envases en 3D, troqueles secundarios, materialidad (CMF), cotizaciones, pruebas de imprenta y coordinación con proveedores.'
+        }
+      },
+      {
+        num: '04',
+        title: { en: 'Strategy & Product Mgmt', es: 'Estrategia & Product Mgmt' },
+        desc: {
+          en: 'User research, business alignment, lifecycle coordination with clients and teams, UX/UI thinking, and AI-assisted workflows.',
+          es: 'Investigación de usuario, comprensión de negocio, gestión del ciclo de vida con clientes y equipos, enfoque UX/UI y flujos con IA.'
+        }
+      }
+    ];
+
+    const experienceData = [
+      {
+        period: { en: 'Jun 2026 – Present', es: 'Jun 2026 – Presente' },
+        role: { en: 'Design & Brand Communication', es: 'Design & Brand Communication' },
+        company: 'DOMA Leather',
+        focus: {
+          en: 'Seasonal identities (SS27, FW26), campaigns, lookbooks, events & e-commerce',
+          es: 'Identidades de temporada (SS27, FW26), campañas, lookbooks, eventos y e-commerce'
+        }
+      },
+      {
+        period: { en: 'Feb 2024 – Dec 2025', es: 'Feb 2024 – Dic 2025' },
+        role: { en: 'Design, Development & Ecommerce', es: 'Diseño, Desarrollo & Ecommerce' },
+        company: 'DIMENSION',
+        focus: {
+          en: '3D product design, DFM/injection tooling, packaging production & brand identity',
+          es: 'Producto 3D, DFM/matricería, producción de packaging e identidad de marca'
+        }
+      },
+      {
+        period: { en: 'Project-based', es: 'Por proyecto' },
+        role: { en: 'Freelance Designer', es: 'Diseñadora Freelance' },
+        company: 'Ginebra · Chuick · Paristmagh',
+        focus: {
+          en: 'Brand identity, retail stationery, commercial print, signage & social media',
+          es: 'Identidad visual, papelería comercial, ploteos, folletería y redes sociales'
+        }
+      }
+    ];
+
+    const educationData = [
+      { period: 'Nov – Dec 2026', degree: { en: 'AI Applied to Design', es: 'IA Aplicada al Diseño' }, school: 'UADE' },
+      { period: 'Feb – Jun 2026', degree: { en: 'Diploma in Product Management', es: 'Diplomatura en Product Management' }, school: 'UTN' },
+      { period: '2023 – 2024', degree: { en: 'UX/UI Design Program', es: 'Carrera de Desarrollo UX/UI' }, school: 'Coderhouse' },
+      { period: '2018 – 2022', degree: { en: 'B.A. in Industrial Design', es: 'Licenciatura en Diseño Industrial' }, school: 'UADE' }
+    ];
+
+    const coursesData = [
+      { period: 'Feb 2026', degree: { en: 'Packaging for Consumer Products', es: 'Packaging para Productos de Consumo' }, school: 'Domestika' },
+      { period: 'Aug 2025', degree: { en: '3D Modeling in Fusion 360', es: 'Modelado 3D en Fusion 360' }, school: 'Comunidad Winners' }
+    ];
+
+    const softwareList = [
+      'Rhinoceros 3D',
+      'Fusion 360',
+      'KeyShot',
+      'AutoCAD',
+      'Adobe Illustrator',
+      'Adobe Photoshop',
+      'Figma',
+      'Microsoft Office Suite',
+      'AI Creative & Research Workflows',
+      'Product Management (Trello)'
+    ];
+
+    function renderMediaSlot(src, aspect, topLeft, topRight, centerHint, bottomLeft, bottomRight = '') {
+      return `
+        <div class="media-slot" style="aspect-ratio: ${aspect};">
+          <img src="${src}" alt="${centerHint}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="media-fallback">
+            <div class="placeholder-top">
+              <span class="micro-label">${topLeft}</span>
+              <span class="micro-label">${topRight}</span>
+            </div>
+            <div class="media-fallback-center">
+              <span>[ ${centerHint} ]</span>
+              <code>${src}</code>
+            </div>
+            <div class="placeholder-bottom">
+              <span class="micro-label">${bottomLeft}</span>
+              <span class="micro-label">${bottomRight}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMediaGroup(media, num, clientLabel) {
+      const count = media.length;
+      if (count === 1) {
+        return media.map(m => renderMediaSlot(m.src, m.aspect, num, '', m.hint, clientLabel)).join('');
+      }
+      const gridClass = (count === 3 || count >= 6) ? 'cols-3' : 'cols-2';
+      return `<div class="cs-media-grid ${gridClass}">
+        ${media.map(m => renderMediaSlot(m.src, m.aspect, num, '', m.hint, clientLabel)).join('')}
+      </div>`;
+    }
+
+    function formatParagraphs(text) {
+      return text.split('\n\n').map(para => `<p>${para}</p>`).join('');
+    }
+
+    function renderCardHTML(p, allowFeatured = true) {
+      const lang = state.lang;
+      const featuredClass = (allowFeatured && p.featured) ? 'featured' : '';
+      const aspect = (allowFeatured && p.featured) ? '16 / 7.8' : '4 / 3';
+      return `
+        <article class="project-card ${featuredClass}" onclick="openProject('${p.id}')">
+          ${renderMediaSlot(p.heroImage, aspect, p.num, p.year, p.heroHint[lang], p.client[lang], 'OPEN →')}
+          <div class="project-header-line">
+            <h3 class="project-title">${p.title[lang]}</h3>
+            <span class="micro-label">${p.tags[lang].join(' · ')}</span>
+          </div>
+          <p class="project-summary">${p.summary[lang]}</p>
+        </article>
+      `;
+    }
+
+    function renderHome() {
+      const lang = state.lang;
+      document.getElementById('homeProjectsGrid').innerHTML =
+        projectsData.map(p => renderCardHTML(p, true)).join('');
+
+      document.getElementById('homeCapabilitiesGrid').innerHTML =
+        capabilitiesData.map(c => `
+          <div class="capability-item">
+            <div class="cap-num">${c.num}</div>
+            <h3 class="cap-title">${c.title[lang]}</h3>
+            <p class="cap-desc">${c.desc[lang]}</p>
+          </div>
+        `).join('');
+
+      document.getElementById('homeExperienceTable').innerHTML =
+        experienceData.map(e => `
+          <div class="table-row">
+            <span class="micro-label">${e.period[lang]}</span>
+            <span style="font-weight: 400;">${e.role[lang]}</span>
+            <span style="font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.02em;">${e.company}</span>
+            <span style="font-size: 12.5px; color: var(--ink-muted); font-weight: 300;">${e.focus[lang]}</span>
+          </div>
+        `).join('');
+    }
+
+    function renderWork() {
+      const lang = state.lang;
+      const filtered = projectsData.filter(p => state.filter === 'all' || p.categories.includes(state.filter));
+      const container = document.getElementById('workProjectsContainer');
+
+      if (state.viewMode === 'grid') {
+        container.innerHTML = `<div class="projects-grid">${filtered.map(p => renderCardHTML(p, false)).join('')}</div>`;
+      } else {
+        container.innerHTML = `
+          <div class="editorial-table">
+            ${filtered.map(p => `
+              <div class="table-row clickable" onclick="openProject('${p.id}')">
+                <span class="micro-label">${p.num} / ${p.year}</span>
+                <span style="font-family: var(--font-display); text-transform: uppercase; font-weight: 400;">${p.title[lang]}</span>
+                <span style="font-size: 12.5px; color: var(--ink-muted); font-weight: 300;">${p.tags[lang].join(' · ')}</span>
+                <span class="micro-label" style="text-align: right; color: var(--ink);">OPEN →</span>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+    }
+
+    function renderAbout() {
+      const lang = state.lang;
+
+      document.getElementById('aboutExperienceList').innerHTML =
+        experienceData.map(e => `
+          <div class="about-exp-row">
+            <span class="micro-label">${e.period[lang]}</span>
+            <div>
+              <strong style="font-family: var(--font-display); font-weight: 500; font-size: 13.5px; text-transform: uppercase; letter-spacing: 0.02em; display: block;">${e.company}</strong>
+              <span style="font-size: 12.5px; color: var(--ink-muted); font-weight: 300;">${e.role[lang]}</span>
+            </div>
+            <span style="font-size: 12.5px; color: var(--ink-muted); line-height: 1.65; font-weight: 300;">${e.focus[lang]}</span>
+          </div>
+        `).join('');
+
+      document.getElementById('aboutCapabilitiesGrid').innerHTML =
+        capabilitiesData.map(c => `
+          <div class="about-cap-item">
+            <span class="micro-label" style="display: block; margin-bottom: 10px;">${c.num}</span>
+            <h3 style="font-family: var(--font-display); font-size: 14px; font-weight: 400; text-transform: uppercase; margin-bottom: 8px;">${c.title[lang]}</h3>
+            <p style="font-size: 13px; color: var(--ink-muted); line-height: 1.65; font-weight: 300;">${c.desc[lang]}</p>
+          </div>
+        `).join('');
+
+      document.getElementById('aboutEducationList').innerHTML =
+        educationData.map(ed => `
+          <div class="about-edu-row">
+            <div>
+              <strong style="font-weight: 400; font-size: 13.5px; display: block;">${ed.degree[lang]}</strong>
+              <span style="font-size: 12px; color: var(--ink-muted); font-weight: 300;">${ed.school}</span>
+            </div>
+            <span class="micro-label">${ed.period}</span>
+          </div>
+        `).join('');
+
+      document.getElementById('aboutCoursesList').innerHTML =
+        coursesData.map(c => `
+          <div class="about-edu-row">
+            <div>
+              <strong style="font-weight: 300; font-size: 13px; display: block;">${c.degree[lang]}</strong>
+              <span style="font-size: 11.5px; color: var(--ink-muted); font-weight: 300;">${c.school}</span>
+            </div>
+            <span class="micro-label">${c.period}</span>
+          </div>
+        `).join('');
+
+      document.getElementById('aboutSoftwareFlow').innerHTML =
+        softwareList.map((s, idx) => `${s}${idx < softwareList.length - 1 ? ' <span>/</span>' : ''}`).join(' ');
+    }
+
+    function renderCaseStudy() {
+      const lang = state.lang;
+      const t = i18n[lang];
+      const idx = projectsData.findIndex(p => p.id === state.currentProjectId);
+      if (idx === -1) return;
+      const p = projectsData[idx];
+      const nextP = projectsData[(idx + 1) % projectsData.length];
+
+      const stepsHTML = p.steps.map(step => {
+        let contentHTML = '';
+        if (step.blocks && step.blocks.length > 0) {
+          contentHTML = step.blocks.map(block => `
+            <div class="cs-subblock">
+              ${formatParagraphs(block.body[lang])}
+              ${renderMediaGroup(block.media, p.num, p.client[lang])}
+            </div>
+          `).join('');
+        } else {
+          contentHTML = `
+            ${formatParagraphs(step.body[lang])}
+            ${renderMediaGroup(step.media, p.num, p.client[lang])}
+          `;
+        }
+
+        return `
+          <div class="cs-step">
+            <div><h2 class="section-heading" style="font-size: 18px;">${step.title[lang]}</h2></div>
+            <div class="cs-step-content">
+              ${contentHTML}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      let galleryHTML = '';
+      if (p.gallery && p.gallery.items && p.gallery.items.length > 0) {
+        const isFull = p.gallery.layout === 'full';
+        const label = p.gallery.eyebrow ? p.gallery.eyebrow[lang] : 'ARCHIVE';
+        const gridMarkup = isFull
+          ? `<div class="cs-full-stack">
+              ${p.gallery.items.map((item, i) =>
+                renderMediaSlot(item.src, item.aspect || '16 / 8.5', `0${i + 1}`, p.year, item.hint, p.client[lang])
+              ).join('')}
+            </div>`
+          : `<div class="cs-archive-grid">
+              ${p.gallery.items.map((item, i) =>
+                renderMediaSlot(item.src, '1 / 1', `0${i + 1}`, p.year, item.hint, p.client[lang])
+              ).join('')}
+            </div>`;
+
+        galleryHTML = `
+          <div class="cs-archive">
+            <div class="cs-archive-header">
+              <div>
+                <span class="micro-label" style="display: block; margin-bottom: 6px;">${label}</span>
+                <h2 class="section-heading" style="font-size: 22px;">${p.gallery.title[lang]}</h2>
+              </div>
+              <p style="font-size: 13px; color: var(--ink-muted); max-width: 48ch; font-weight: 300;">
+                ${p.gallery.subtitle[lang]}
+              </p>
+            </div>
+            ${gridMarkup}
+          </div>
+        `;
+      }
+
+      let videoHTML = '';
+      if (p.video && p.video.src) {
+        videoHTML = `
+          <div class="cs-video-section">
+            <div class="cs-archive-header">
+              <div>
+                <span class="micro-label" style="display: block; margin-bottom: 6px;">MOTION</span>
+                <h2 class="section-heading" style="font-size: 22px;">${p.video.title[lang]}</h2>
+              </div>
+            </div>
+            <div class="cs-video-wrapper">
+              <video src="${p.video.src}" controls playsinline preload="metadata"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"></video>
+              <div class="media-fallback" style="position: relative; min-height: 360px;">
+                <div class="placeholder-top">
+                  <span class="micro-label">${p.num}</span>
+                  <span class="micro-label">MP4 VIDEO</span>
+                </div>
+                <div class="media-fallback-center">
+                  <span>[ ${p.video.hint[lang]} ]</span>
+                  <code>${p.video.src}</code>
+                </div>
+                <div class="placeholder-bottom">
+                  <span class="micro-label">${p.client[lang]}</span>
+                  <span class="micro-label"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      let linkHTML = '';
+      if (p.externalLink && p.externalLink.url) {
+        linkHTML = `
+          <div style="padding: 40px 0; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+            <span class="micro-label">${lang === 'es' ? 'PRESENTACIÓN COMPLETA' : 'FULL PRESENTATION'}</span>
+            <a class="btn btn-outline" href="${p.externalLink.url}" target="_blank" rel="noopener noreferrer">${p.externalLink.label[lang]}</a>
+          </div>
+        `;
+      }
+
+      document.getElementById('caseStudyContent').innerHTML = `
+        <div class="cs-top-bar">
+          <button class="text-link" onclick="navigate('work')">${t.backToWork}</button>
+          <span class="micro-label">${p.num} · ${p.year}</span>
+        </div>
+
+        <div class="cs-editorial-header">
+          <div>
+            <h1 class="cs-project-name">${p.title[lang]}</h1>
+            <p class="micro-label" style="margin-top: 6px;">${p.client[lang]}</p>
+          </div>
+          <div class="cs-overview-col">
+            <h4>${t.overviewLabel}</h4>
+            <p>${p.summary[lang]}</p>
+          </div>
+          <div class="cs-scope-col">
+            <h4>${t.scopeLabel}</h4>
+            <ul class="cs-scope-list">
+              ${p.scope[lang].map(item => `<li>${item}</li>`).join('')}
+            </ul>
+          </div>
+        </div>
+
+        <div class="cs-gallery-pair">
+          ${renderMediaSlot(p.heroImage, '4 / 3', p.num, p.year, p.heroHint[lang], p.client[lang])}
+          ${renderMediaSlot(p.detailImage, '4 / 3', p.num, p.year, p.detailHint[lang], p.client[lang])}
+        </div>
+
+        ${stepsHTML}
+
+        ${galleryHTML}
+
+        ${videoHTML}
+
+        ${linkHTML}
+
+        <div class="cs-next">
+          <div>
+            <span class="micro-label">${t.nextProject}</span>
+            <h3 class="project-title" style="margin-top: 6px;">${nextP.title[lang]}</h3>
+          </div>
+          <button class="btn btn-primary" onclick="openProject('${nextP.id}')">${t.nextProject}</button>
+        </div>
+      `;
+    }
+
+    function applyTranslations() {
+      const dict = i18n[state.lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      renderHome();
+      renderWork();
+      renderAbout();
+      if (state.route === 'case') renderCaseStudy();
+    }
+
+    function setLang(lang) {
+      state.lang = lang;
+      document.documentElement.lang = lang;
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+      applyTranslations();
+    }
+
+    function navigate(route) {
+      state.route = route;
+      document.querySelectorAll('.page-view').forEach(v => v.classList.remove('active'));
+      document.getElementById(`view-${route}`).classList.add('active');
+
+      document.querySelectorAll('.nav-link').forEach(link => {
+        const target = link.dataset.route;
+        const isWorkChild = route === 'case' && target === 'work';
+        link.classList.toggle('active', target === route || isWorkChild);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openProject(id) {
+      state.currentProjectId = id;
+      renderCaseStudy();
+      navigate('case');
+    }
+
+    function setFilter(filter) {
+      state.filter = filter;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === filter);
+      });
+      renderWork();
+    }
+
+    function setViewMode(mode) {
+      state.viewMode = mode;
+      document.getElementById('btnViewGrid').classList.toggle('active', mode === 'grid');
+      document.getElementById('btnViewIndex').classList.toggle('active', mode === 'index');
+      renderWork();
+    }
+
+    function toggleMobileMenu() {
+      const drawer = document.getElementById('mobileDrawer');
+      const btn = document.getElementById('menuToggleBtn');
+      const open = drawer.classList.toggle('open');
+      btn.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    function mobileNav(route) {
+      toggleMobileMenu();
+      navigate(route);
+    }
+
+    function copyEmail() {
+      navigator.clipboard?.writeText('delfinarios931@gmail.com');
+      showToast(i18n[state.lang].copiedToast);
+    }
+
+    function downloadCV(langOverride) {
+      const lang = langOverride || state.lang;
+      const file = lang === 'es'
+        ? 'cv/Delfina-Rios-CV-ES.pdf'
+        : 'cv/Delfina-Rios-CV-EN.pdf';
+      window.open(file, '_blank');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+    }
+
+    applyTranslations();
+  </script>
+</body>
+</html>
