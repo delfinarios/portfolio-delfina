@@ -149,7 +149,7 @@
     .nav-desktop {
       display: none;
       align-items: center;
-      gap: clamp(20px, 3vw, 36px);
+      gap: clamp(18px, 2.6vw, 34px);
     }
 
     @media (min-width: 640px) {
@@ -371,7 +371,8 @@
       transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .project-card:hover .media-slot img {
+    .project-card:hover .media-slot img,
+    .gallery-item:hover .media-slot img {
       transform: scale(1.02);
     }
 
@@ -381,7 +382,7 @@
       display: none;
       flex-direction: column;
       justify-content: space-between;
-      padding: 16px;
+      padding: 14px;
       background: var(--bg-placeholder);
     }
 
@@ -668,6 +669,137 @@
       text-underline-offset: 4px;
     }
 
+    /* GALLERY PAGE — Editorial 4-Column Asymmetric Grid inspired by Ref */
+    .gallery-header-wrap {
+      padding-top: clamp(36px, 5vw, 64px);
+      padding-bottom: 96px;
+    }
+
+    .gallery-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px 24px;
+      margin-top: 20px;
+      margin-bottom: 36px;
+    }
+
+    .gal-filter-btn {
+      font-family: var(--font-display);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-subtle);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color var(--transition);
+    }
+
+    .gal-filter-btn:hover,
+    .gal-filter-btn.active {
+      color: var(--ink);
+    }
+
+    .gal-filter-btn.active::before {
+      content: '•';
+      color: var(--ink);
+      font-size: 12px;
+      line-height: 1;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px 10px;
+    }
+
+    @media (min-width: 960px) {
+      .gallery-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 36px 10px;
+      }
+      .gallery-grid.asymmetric .gallery-item {
+        grid-column: var(--g-col);
+        grid-row: var(--g-row);
+      }
+    }
+
+    .gallery-item {
+      cursor: pointer;
+    }
+
+    .gallery-item-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-top: 7px;
+    }
+
+    .gallery-item-title {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .gallery-item-tag {
+      font-family: var(--font-display);
+      font-size: 9.5px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: rgba(255, 255, 255, 0.97);
+      padding: 28px var(--pad-x);
+      flex-direction: column;
+      justify-content: space-between;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .lightbox-body {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 0;
+      min-height: 0;
+    }
+
+    .lightbox-body img {
+      max-width: 100%;
+      max-height: 76vh;
+      object-fit: contain;
+      display: block;
+    }
+
+    .lightbox-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+    }
+
     /* CASE STUDY */
     .cs-top-bar {
       padding: 36px 0 24px;
@@ -831,7 +963,6 @@
       gap: 28px;
     }
 
-    /* Case Study Video Block */
     .cs-video-section {
       padding: 64px 0;
       border-top: 1px solid var(--line);
@@ -1148,6 +1279,7 @@
 
       <nav class="nav-desktop" aria-label="Main navigation">
         <button class="nav-link" data-route="work" onclick="navigate('work')" data-i18n="navWork">Work</button>
+        <button class="nav-link" data-route="gallery" onclick="navigate('gallery')" data-i18n="navGallery">Gallery</button>
         <button class="nav-link" data-route="about" onclick="navigate('about')" data-i18n="navAbout">About</button>
         <button class="nav-link" data-route="contact" onclick="navigate('contact')" data-i18n="navContact">Contact</button>
         <div class="lang-switch" aria-label="Language switch">
@@ -1175,6 +1307,7 @@
     <div class="mobile-nav-list">
       <button onclick="mobileNav('home')" data-i18n="navHome">Home</button>
       <button onclick="mobileNav('work')" data-i18n="navWork">Work</button>
+      <button onclick="mobileNav('gallery')" data-i18n="navGallery">Gallery</button>
       <button onclick="mobileNav('about')" data-i18n="navAbout">About</button>
       <button onclick="mobileNav('contact')" data-i18n="navContact">Contact</button>
     </div>
@@ -1270,6 +1403,21 @@
         </div>
 
         <div id="workProjectsContainer"></div>
+      </div>
+    </section>
+
+    <!-- 2B. GALLERY (4-column editorial asymmetric grid with 15 items) -->
+    <section id="view-gallery" class="page-view">
+      <div class="container gallery-header-wrap">
+        <h1 class="display-title" style="font-size: clamp(36px, 5vw, 68px);">GALLERY</h1>
+        <div class="gallery-filters" id="galleryFilters">
+          <button class="gal-filter-btn active" data-gfilter="all" onclick="setGalleryFilter('all')" data-i18n="galFilterAll">ALL</button>
+          <button class="gal-filter-btn" data-gfilter="brand" onclick="setGalleryFilter('brand')" data-i18n="galFilterBrand">BRAND &amp; PRINT</button>
+          <button class="gal-filter-btn" data-gfilter="3d" onclick="setGalleryFilter('3d')" data-i18n="galFilter3D">3D &amp; OBJECTS</button>
+          <button class="gal-filter-btn" data-gfilter="packaging" onclick="setGalleryFilter('packaging')" data-i18n="galFilterPack">PACKAGING</button>
+        </div>
+
+        <div class="gallery-grid asymmetric" id="galleryGridContainer"></div>
       </div>
     </section>
 
@@ -1434,6 +1582,21 @@
     </div>
   </footer>
 
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <div class="lightbox-top">
+      <span class="micro-label" id="lightboxTag"></span>
+      <button class="text-link" onclick="closeLightbox(null, true)">CLOSE ×</button>
+    </div>
+    <div class="lightbox-body">
+      <img id="lightboxImg" src="" alt="" />
+    </div>
+    <div class="lightbox-bottom">
+      <span class="gallery-item-title" id="lightboxTitle"></span>
+      <span class="micro-label">DELFINA RIOS — GALLERY</span>
+    </div>
+  </div>
+
   <!-- TOAST -->
   <div class="toast" id="toast"></div>
 
@@ -1442,6 +1605,7 @@
       lang: 'en',
       route: 'home',
       filter: 'all',
+      galleryFilter: 'all',
       viewMode: 'grid',
       currentProjectId: null
     };
@@ -1451,6 +1615,7 @@
         headerRole: 'INDUSTRIAL & BRAND DESIGN',
         navHome: 'Home',
         navWork: 'Work',
+        navGallery: 'Gallery',
         navAbout: 'About',
         navContact: 'Contact',
         heroEyebrow: '[ DELFINA RIOS — INDUSTRIAL DESIGNER · PRODUCT & BRAND DEVELOPMENT ]',
@@ -1473,6 +1638,10 @@
         filterAll: 'All (06)',
         filterProduct: 'Product & 3D',
         filterBrand: 'Brand & Communication',
+        galFilterAll: 'ALL',
+        galFilterBrand: 'BRAND & PRINT',
+        galFilter3D: '3D & OBJECTS',
+        galFilterPack: 'PACKAGING',
         portraitPlaceholder: '[ B&W EDITORIAL PORTRAIT ]',
         aboutEyebrow: 'WHO I AM',
         aboutHeadline: 'HOW DO IDEAS TAKE SHAPE? FROM THE FIRST QUESTION TO THE FINAL DETAIL.',
@@ -1509,6 +1678,7 @@
         headerRole: 'DISEÑO INDUSTRIAL & MARCA',
         navHome: 'Inicio',
         navWork: 'Proyectos',
+        navGallery: 'Gallery',
         navAbout: 'Sobre mí',
         navContact: 'Contacto',
         heroEyebrow: '[ DELFINA RIOS — DISEÑADORA INDUSTRIAL · DESARROLLO DE PRODUCTO Y MARCA ]',
@@ -1531,6 +1701,10 @@
         filterAll: 'Todos (06)',
         filterProduct: 'Producto & 3D',
         filterBrand: 'Marca & Comunicación',
+        galFilterAll: 'TODOS',
+        galFilterBrand: 'MARCA & GRÁFICA',
+        galFilter3D: '3D & OBJETOS',
+        galFilterPack: 'PACKAGING',
         portraitPlaceholder: '[ RETRATO EDITORIAL B&N ]',
         aboutEyebrow: 'QUIÉN SOY',
         aboutHeadline: '¿CÓMO TOMAN FORMA LAS IDEAS? DE LA PRIMERA PREGUNTA AL ÚLTIMO DETALLE.',
@@ -1564,6 +1738,29 @@
         copiedToast: 'Email copiado: delfinarios931@gmail.com'
       }
     };
+
+    /* 15 items arranged in a rhythmic 4-column editorial layout (3 items + 1 breathing cell per row) */
+    const galleryData = [
+      { src: 'images/gal-01.jpg', title: 'Ginebra — Fashion Visuals', tag: 'Brand', cat: 'brand', row: 1, col: 1 },
+      { src: 'images/gal-02.jpg', title: 'Chuick — Social & Stories', tag: 'Graphic', cat: 'brand', row: 1, col: 2 },
+      { src: 'images/gal-03.jpg', title: 'Chuick — Store Stationery', tag: 'Print', cat: 'brand', row: 1, col: 3 },
+
+      { src: 'images/gal-04.jpg', title: 'Paristmagh — Brand Identity', tag: 'Identity', cat: 'brand', row: 2, col: 1 },
+      { src: 'images/gal-05.jpg', title: 'Paristmagh — Sales Brochures', tag: 'Print', cat: 'brand', row: 2, col: 2 },
+      { src: 'images/gal-06.jpg', title: 'Paristmagh — Site Signage', tag: 'Signage', cat: 'brand', row: 2, col: 4 },
+
+      { src: 'images/gal-07.jpg', title: 'Packaging Concept 01', tag: 'Packaging', cat: 'packaging', row: 3, col: 2 },
+      { src: 'images/gal-08.jpg', title: 'Packaging Concept 02', tag: 'Packaging', cat: 'packaging', row: 3, col: 3 },
+      { src: 'images/gal-09.jpg', title: 'Packaging Study 03', tag: 'Packaging', cat: 'packaging', row: 3, col: 4 },
+
+      { src: 'images/gal-10.jpg', title: '3D Object Study 01', tag: '3D Print', cat: '3d', row: 4, col: 1 },
+      { src: 'images/gal-11.jpg', title: '3D Object Study 02', tag: '3D Model', cat: '3d', row: 4, col: 3 },
+      { src: 'images/gal-12.jpg', title: 'Custom Client Piece 03', tag: 'Product', cat: '3d', row: 4, col: 4 },
+
+      { src: 'images/gal-13.jpg', title: 'Material & Form Test', tag: '3D', cat: '3d', row: 5, col: 1 },
+      { src: 'images/gal-14.jpg', title: 'Editorial Layout Study', tag: 'Visual', cat: 'brand', row: 5, col: 2 },
+      { src: 'images/gal-15.jpg', title: 'Commercial Flyer Series', tag: 'Graphic', cat: 'brand', row: 5, col: 3 }
+    ];
 
     const projectsData = [
       {
@@ -2022,7 +2219,7 @@
           ]
         },
         externalLink: {
-          url: 'https://canva.link/hfgks6pqt7v4zu0',
+          url: 'TU_LINK_MOI_ACA',
           label: {
             en: 'View Full Presentation ↗',
             es: 'Ver Presentación Completa ↗'
@@ -2221,6 +2418,58 @@
         `;
       }
     }
+
+    function renderGallery() {
+      const container = document.getElementById('galleryGridContainer');
+      const isAll = state.galleryFilter === 'all';
+      container.classList.toggle('asymmetric', isAll);
+
+      const items = galleryData
+        .map((item, idx) => ({ ...item, origIndex: idx }))
+        .filter(item => isAll || item.cat === state.galleryFilter);
+
+      container.innerHTML = items.map(item => {
+        const posStyle = isAll ? `style="--g-col: ${item.col}; --g-row: ${item.row};"` : '';
+        const numLabel = item.origIndex + 1 < 10 ? `0${item.origIndex + 1}` : `${item.origIndex + 1}`;
+        return `
+          <article class="gallery-item" ${posStyle} onclick="openLightbox(this, ${item.origIndex})">
+            ${renderMediaSlot(item.src, '1 / 1', numLabel, item.tag, item.title, 'GALLERY')}
+            <div class="gallery-item-meta">
+              <span class="gallery-item-title">${item.title}</span>
+              <span class="gallery-item-tag">[ ${item.tag} ]</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function setGalleryFilter(filter) {
+      state.galleryFilter = filter;
+      document.querySelectorAll('.gal-filter-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.gfilter === filter);
+      });
+      renderGallery();
+    }
+
+    function openLightbox(el, index) {
+      const img = el.querySelector('img');
+      if (!img || img.style.display === 'none') return;
+      const item = galleryData[index];
+      document.getElementById('lightboxImg').src = item.src;
+      document.getElementById('lightboxTitle').textContent = item.title;
+      document.getElementById('lightboxTag').textContent = `[ ${item.tag} ]`;
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function closeLightbox(e, force = false) {
+      if (force || (e && e.target.id === 'lightbox')) {
+        document.getElementById('lightbox').classList.remove('open');
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox(null, true);
+    });
 
     function renderAbout() {
       const lang = state.lang;
@@ -2434,6 +2683,7 @@
       });
       renderHome();
       renderWork();
+      renderGallery();
       renderAbout();
       if (state.route === 'case') renderCaseStudy();
     }
