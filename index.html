@@ -21,7 +21,8 @@
       --font-body: 'Poppins', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, sans-serif;
       --max-w: 1480px;
       --pad-x: clamp(20px, 4vw, 56px);
-      --transition: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+      --transition: 0.28s var(--ease-editorial);
     }
 
     *, *::before, *::after {
@@ -60,6 +61,60 @@
       background: none;
       border: none;
       cursor: pointer;
+    }
+
+    /* Editorial Kinetic Animations */
+    .word-mask {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: bottom;
+      padding-bottom: 0.04em;
+      margin-bottom: -0.04em;
+    }
+
+    .word-inner {
+      display: inline-block;
+      transform: translateY(110%);
+      opacity: 0;
+      transition: transform 0.72s var(--ease-editorial), opacity 0.55s ease;
+      transition-delay: var(--d, 0ms);
+    }
+
+    .hero-ready .word-inner {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .hero-fade {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.7s var(--ease-editorial), transform 0.7s var(--ease-editorial);
+      transition-delay: var(--hd, 0ms);
+    }
+
+    .hero-ready .hero-fade {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s var(--ease-editorial), transform 0.75s var(--ease-editorial);
+      transition-delay: var(--rd, 0ms);
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .word-inner, .hero-fade, .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
     }
 
     .micro-label {
@@ -301,8 +356,8 @@
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; }
+      to { opacity: 1; }
     }
 
     .btn {
@@ -348,11 +403,13 @@
       text-transform: uppercase;
       border-bottom: 1px solid var(--ink);
       padding-bottom: 2px;
-      transition: opacity var(--transition);
+      transition: opacity var(--transition), transform var(--transition);
+      display: inline-block;
     }
 
     .text-link:hover {
-      opacity: 0.5;
+      opacity: 0.55;
+      transform: translateX(3px);
     }
 
     /* Smart Media Slot */
@@ -368,12 +425,12 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.65s var(--ease-editorial);
     }
 
     .project-card:hover .media-slot img,
     .gallery-item:hover .media-slot img {
-      transform: scale(1.02);
+      transform: scale(1.03);
     }
 
     .media-fallback {
@@ -521,6 +578,11 @@
       font-weight: 400;
       text-transform: uppercase;
       letter-spacing: -0.02em;
+      transition: opacity var(--transition);
+    }
+
+    .project-card:hover .project-title {
+      opacity: 0.65;
     }
 
     .project-summary {
@@ -669,7 +731,7 @@
       text-underline-offset: 4px;
     }
 
-    /* GALLERY PAGE — Editorial 4-Column Asymmetric Grid inspired by Ref */
+    /* GALLERY PAGE */
     .gallery-header-wrap {
       padding-top: clamp(36px, 5vw, 64px);
       padding-bottom: 96px;
@@ -1322,16 +1384,16 @@
 
     <!-- 1. HOME -->
     <section id="view-home" class="page-view active">
-      <div class="hero">
+      <div class="hero" id="heroSection">
         <div class="container">
-          <div class="hero-top-meta">
+          <div class="hero-top-meta hero-fade" style="--hd: 60ms;">
             <span class="micro-label" data-i18n="heroEyebrow">[ DELFINA RIOS — INDUSTRIAL DESIGNER · PRODUCT &amp; BRAND DEVELOPMENT ]</span>
             <span class="micro-label" data-i18n="heroLocation">[ BUENOS AIRES, AR — ON-SITE · HYBRID · REMOTE ]</span>
           </div>
-          <h1 class="display-title hero-title" data-i18n="heroTitle">
+          <h1 class="display-title hero-title" id="heroTitleEl" data-i18n="heroTitle">
             CREATING PRODUCTS AND SHAPING THE WAY THEY ARE COMMUNICATED — FROM CONCEPT TO OBJECT.
           </h1>
-          <div class="hero-bottom">
+          <div class="hero-bottom hero-fade" style="--hd: 460ms;">
             <p class="hero-statement" data-i18n="heroStatement">
               Hi! I'm Delfina, an Industrial Designer—curious by nature and passionate about turning ideas into objects and experiences. I explore design from research and 3D development to visual communication, combining creativity, strategy, and functionality.
             </p>
@@ -1345,7 +1407,7 @@
 
       <div class="section-block">
         <div class="container">
-          <div class="section-header">
+          <div class="section-header reveal">
             <div>
               <span class="micro-label" data-i18n="homeProjectsLabel">01 / SELECTED WORKS</span>
               <h2 class="section-heading" style="margin-top: 8px;" data-i18n="homeProjectsTitle">Selected Projects</h2>
@@ -1358,7 +1420,7 @@
 
       <div class="section-block">
         <div class="container">
-          <div class="section-header">
+          <div class="section-header reveal">
             <div>
               <span class="micro-label" data-i18n="homeCapLabel">02 / CAPABILITIES</span>
               <h2 class="section-heading" style="margin-top: 8px;" data-i18n="homeCapTitle">End-to-End Approach</h2>
@@ -1371,7 +1433,7 @@
 
       <div class="section-block">
         <div class="container">
-          <div class="section-header">
+          <div class="section-header reveal">
             <div>
               <span class="micro-label" data-i18n="homeExpLabel">03 / TRAJECTORY</span>
               <h2 class="section-heading" style="margin-top: 8px;" data-i18n="homeExpTitle">Experience</h2>
@@ -1386,10 +1448,12 @@
     <!-- 2. WORK -->
     <section id="view-work" class="page-view">
       <div class="container" style="padding-top: clamp(48px, 6vw, 88px); padding-bottom: 104px;">
-        <span class="micro-label" data-i18n="workEyebrow">[ PORTFOLIO INDEX · 2022 – 2026 ]</span>
-        <h1 class="display-title" style="font-size: clamp(36px, 5vw, 72px); margin-top: 14px;" data-i18n="workTitle">Selected Works</h1>
+        <div class="reveal">
+          <span class="micro-label" data-i18n="workEyebrow">[ PORTFOLIO INDEX · 2022 – 2026 ]</span>
+          <h1 class="display-title" style="font-size: clamp(36px, 5vw, 72px); margin-top: 14px;" data-i18n="workTitle">Selected Works</h1>
+        </div>
 
-        <div class="work-toolbar">
+        <div class="work-toolbar reveal">
           <div class="filter-group">
             <button class="filter-btn active" data-filter="all" onclick="setFilter('all')" data-i18n="filterAll">All (06)</button>
             <button class="filter-btn" data-filter="product" onclick="setFilter('product')" data-i18n="filterProduct">Product &amp; 3D</button>
@@ -1406,15 +1470,17 @@
       </div>
     </section>
 
-    <!-- 2B. GALLERY (4-column editorial asymmetric grid with 15 items) -->
+    <!-- 2B. GALLERY -->
     <section id="view-gallery" class="page-view">
       <div class="container gallery-header-wrap">
-        <h1 class="display-title" style="font-size: clamp(36px, 5vw, 68px);">GALLERY</h1>
-        <div class="gallery-filters" id="galleryFilters">
-          <button class="gal-filter-btn active" data-gfilter="all" onclick="setGalleryFilter('all')" data-i18n="galFilterAll">ALL</button>
-          <button class="gal-filter-btn" data-gfilter="brand" onclick="setGalleryFilter('brand')" data-i18n="galFilterBrand">BRAND &amp; PRINT</button>
-          <button class="gal-filter-btn" data-gfilter="3d" onclick="setGalleryFilter('3d')" data-i18n="galFilter3D">3D &amp; OBJECTS</button>
-          <button class="gal-filter-btn" data-gfilter="packaging" onclick="setGalleryFilter('packaging')" data-i18n="galFilterPack">PACKAGING</button>
+        <div class="reveal">
+          <h1 class="display-title" style="font-size: clamp(36px, 5vw, 68px);">GALLERY</h1>
+          <div class="gallery-filters" id="galleryFilters">
+            <button class="gal-filter-btn active" data-gfilter="all" onclick="setGalleryFilter('all')" data-i18n="galFilterAll">ALL</button>
+            <button class="gal-filter-btn" data-gfilter="brand" onclick="setGalleryFilter('brand')" data-i18n="galFilterBrand">BRAND &amp; PRINT</button>
+            <button class="gal-filter-btn" data-gfilter="3d" onclick="setGalleryFilter('3d')" data-i18n="galFilter3D">3D &amp; OBJECTS</button>
+            <button class="gal-filter-btn" data-gfilter="packaging" onclick="setGalleryFilter('packaging')" data-i18n="galFilterPack">PACKAGING</button>
+          </div>
         </div>
 
         <div class="gallery-grid asymmetric" id="galleryGridContainer"></div>
@@ -1430,7 +1496,7 @@
     <section id="view-about" class="page-view">
       <div class="container">
         <div class="about-spread">
-          <div>
+          <div class="reveal">
             <div class="media-slot portrait-slot">
               <img src="images/portrait.jpg" alt="Delfina Rios — Industrial Designer" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
               <div class="media-fallback">
@@ -1448,7 +1514,7 @@
             </div>
           </div>
 
-          <div class="about-bio-col">
+          <div class="about-bio-col reveal" style="--rd: 120ms;">
             <div>
               <span class="micro-label" style="color: var(--ink);" data-i18n="aboutEyebrow">WHO I AM</span>
               <h1 class="display-title about-headline" data-i18n="aboutHeadline">
@@ -1469,7 +1535,7 @@
           </div>
         </div>
 
-        <div class="about-band">
+        <div class="about-band reveal">
           <div>
             <span class="micro-label" style="display: block; margin-bottom: 8px;">01</span>
             <h2 class="about-band-title" data-i18n="aboutExpTitle">Experience</h2>
@@ -1477,7 +1543,7 @@
           <div id="aboutExperienceList"></div>
         </div>
 
-        <div class="about-band">
+        <div class="about-band reveal">
           <div>
             <span class="micro-label" style="display: block; margin-bottom: 8px;">02</span>
             <h2 class="about-band-title" data-i18n="aboutSkillsTitle">Capabilities</h2>
@@ -1485,7 +1551,7 @@
           <div class="about-cap-2col" id="aboutCapabilitiesGrid"></div>
         </div>
 
-        <div class="about-2col-footer">
+        <div class="about-2col-footer reveal">
           <div>
             <span class="micro-label" style="display: block; margin-bottom: 8px;">03</span>
             <h2 class="about-band-title" style="margin-bottom: 24px;" data-i18n="aboutEduTitle">Education</h2>
@@ -1514,7 +1580,7 @@
     <section id="view-contact" class="page-view">
       <div class="container">
         <div class="contact-layout">
-          <div>
+          <div class="reveal">
             <span class="micro-label" data-i18n="contactEyebrow">[ GET IN TOUCH ]</span>
             <h1 class="display-title" style="font-size: clamp(36px, 5vw, 68px); margin-top: 14px;" data-i18n="contactTitle">
               LET'S BUILD PRODUCTS &amp; BRANDS WITH PURPOSE.
@@ -1531,7 +1597,7 @@
             </div>
           </div>
 
-          <div class="contact-card">
+          <div class="contact-card reveal" style="--rd: 140ms;">
             <span class="micro-label" data-i18n="contactDetailsLabel">[ DETAILS ]</span>
             <div class="contact-row" style="margin-top: 12px;">
               <p class="micro-label" data-i18n="labelLocation">Location &amp; Timezone</p>
@@ -1560,7 +1626,7 @@
   </main>
 
   <!-- FOOTER -->
-  <footer>
+  <footer class="reveal">
     <div class="container">
       <div class="footer-top">
         <div>
@@ -1739,7 +1805,6 @@
       }
     };
 
-    /* 15 items arranged in a rhythmic 4-column editorial layout (3 items + 1 breathing cell per row) */
     const galleryData = [
       { src: 'images/gal-01.jpg', title: 'Ginebra — Fashion Visuals', tag: 'Brand', cat: 'brand', row: 1, col: 1 },
       { src: 'images/gal-02.jpg', title: 'Chuick — Social & Stories', tag: 'Graphic', cat: 'brand', row: 1, col: 2 },
@@ -2219,7 +2284,7 @@
           ]
         },
         externalLink: {
-          url: 'TU_LINK_MOI_ACA',
+          url: 'https://www.canva.com/design/DAHIFBZ5fP8/1-X84LJ1lnRxOcTeSLOdzQ/edit',
           label: {
             en: 'View Full Presentation ↗',
             es: 'Ver Presentación Completa ↗'
@@ -2355,12 +2420,13 @@
       return text.split('\n\n').map(para => `<p>${para}</p>`).join('');
     }
 
-    function renderCardHTML(p, allowFeatured = true) {
+    function renderCardHTML(p, allowFeatured = true, index = 0) {
       const lang = state.lang;
       const featuredClass = (allowFeatured && p.featured) ? 'featured' : '';
       const aspect = (allowFeatured && p.featured) ? '16 / 7.8' : '4 / 3';
+      const delay = (index % 2) * 90;
       return `
-        <article class="project-card ${featuredClass}" onclick="openProject('${p.id}')">
+        <article class="project-card reveal ${featuredClass}" style="--rd: ${delay}ms;" onclick="openProject('${p.id}')">
           ${renderMediaSlot(p.heroImage, aspect, p.num, p.year, p.heroHint[lang], p.client[lang], 'OPEN →')}
           <div class="project-header-line">
             <h3 class="project-title">${p.title[lang]}</h3>
@@ -2374,11 +2440,11 @@
     function renderHome() {
       const lang = state.lang;
       document.getElementById('homeProjectsGrid').innerHTML =
-        projectsData.map(p => renderCardHTML(p, true)).join('');
+        projectsData.map((p, i) => renderCardHTML(p, true, i)).join('');
 
       document.getElementById('homeCapabilitiesGrid').innerHTML =
-        capabilitiesData.map(c => `
-          <div class="capability-item">
+        capabilitiesData.map((c, i) => `
+          <div class="capability-item reveal" style="--rd: ${i * 70}ms;">
             <div class="cap-num">${c.num}</div>
             <h3 class="cap-title">${c.title[lang]}</h3>
             <p class="cap-desc">${c.desc[lang]}</p>
@@ -2386,8 +2452,8 @@
         `).join('');
 
       document.getElementById('homeExperienceTable').innerHTML =
-        experienceData.map(e => `
-          <div class="table-row">
+        experienceData.map((e, i) => `
+          <div class="table-row reveal" style="--rd: ${i * 70}ms;">
             <span class="micro-label">${e.period[lang]}</span>
             <span style="font-weight: 400;">${e.role[lang]}</span>
             <span style="font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.02em;">${e.company}</span>
@@ -2402,12 +2468,12 @@
       const container = document.getElementById('workProjectsContainer');
 
       if (state.viewMode === 'grid') {
-        container.innerHTML = `<div class="projects-grid">${filtered.map(p => renderCardHTML(p, false)).join('')}</div>`;
+        container.innerHTML = `<div class="projects-grid">${filtered.map((p, i) => renderCardHTML(p, false, i)).join('')}</div>`;
       } else {
         container.innerHTML = `
           <div class="editorial-table">
-            ${filtered.map(p => `
-              <div class="table-row clickable" onclick="openProject('${p.id}')">
+            ${filtered.map((p, i) => `
+              <div class="table-row clickable reveal" style="--rd: ${i * 50}ms;" onclick="openProject('${p.id}')">
                 <span class="micro-label">${p.num} / ${p.year}</span>
                 <span style="font-family: var(--font-display); text-transform: uppercase; font-weight: 400;">${p.title[lang]}</span>
                 <span style="font-size: 12.5px; color: var(--ink-muted); font-weight: 300;">${p.tags[lang].join(' · ')}</span>
@@ -2428,11 +2494,14 @@
         .map((item, idx) => ({ ...item, origIndex: idx }))
         .filter(item => isAll || item.cat === state.galleryFilter);
 
-      container.innerHTML = items.map(item => {
-        const posStyle = isAll ? `style="--g-col: ${item.col}; --g-row: ${item.row};"` : '';
+      container.innerHTML = items.map((item, i) => {
+        const delay = (i % 3) * 70;
+        const posStyle = isAll
+          ? `style="--g-col: ${item.col}; --g-row: ${item.row}; --rd: ${delay}ms;"`
+          : `style="--rd: ${delay}ms;"`;
         const numLabel = item.origIndex + 1 < 10 ? `0${item.origIndex + 1}` : `${item.origIndex + 1}`;
         return `
-          <article class="gallery-item" ${posStyle} onclick="openLightbox(this, ${item.origIndex})">
+          <article class="gallery-item reveal" ${posStyle} onclick="openLightbox(this, ${item.origIndex})">
             ${renderMediaSlot(item.src, '1 / 1', numLabel, item.tag, item.title, 'GALLERY')}
             <div class="gallery-item-meta">
               <span class="gallery-item-title">${item.title}</span>
@@ -2449,6 +2518,7 @@
         btn.classList.toggle('active', btn.dataset.gfilter === filter);
       });
       renderGallery();
+      initScrollReveals();
     }
 
     function openLightbox(el, index) {
@@ -2533,7 +2603,7 @@
         let contentHTML = '';
         if (step.blocks && step.blocks.length > 0) {
           contentHTML = step.blocks.map(block => `
-            <div class="cs-subblock">
+            <div class="cs-subblock reveal">
               ${formatParagraphs(block.body[lang])}
               ${renderMediaGroup(block.media, p.num, p.client[lang])}
             </div>
@@ -2546,7 +2616,7 @@
         }
 
         return `
-          <div class="cs-step">
+          <div class="cs-step reveal">
             <div><h2 class="section-heading" style="font-size: 18px;">${step.title[lang]}</h2></div>
             <div class="cs-step-content">
               ${contentHTML}
@@ -2562,18 +2632,18 @@
         const gridMarkup = isFull
           ? `<div class="cs-full-stack">
               ${p.gallery.items.map((item, i) =>
-                renderMediaSlot(item.src, item.aspect || '16 / 8.5', `0${i + 1}`, p.year, item.hint, p.client[lang])
+                `<div class="reveal">${renderMediaSlot(item.src, item.aspect || '16 / 8.5', `0${i + 1}`, p.year, item.hint, p.client[lang])}</div>`
               ).join('')}
             </div>`
           : `<div class="cs-archive-grid">
               ${p.gallery.items.map((item, i) =>
-                renderMediaSlot(item.src, '1 / 1', `0${i + 1}`, p.year, item.hint, p.client[lang])
+                `<div class="reveal" style="--rd: ${(i % 3) * 70}ms;">${renderMediaSlot(item.src, '1 / 1', `0${i + 1}`, p.year, item.hint, p.client[lang])}</div>`
               ).join('')}
             </div>`;
 
         galleryHTML = `
           <div class="cs-archive">
-            <div class="cs-archive-header">
+            <div class="cs-archive-header reveal">
               <div>
                 <span class="micro-label" style="display: block; margin-bottom: 6px;">${label}</span>
                 <h2 class="section-heading" style="font-size: 22px;">${p.gallery.title[lang]}</h2>
@@ -2590,7 +2660,7 @@
       let videoHTML = '';
       if (p.video && p.video.src) {
         videoHTML = `
-          <div class="cs-video-section">
+          <div class="cs-video-section reveal">
             <div class="cs-archive-header">
               <div>
                 <span class="micro-label" style="display: block; margin-bottom: 6px;">MOTION</span>
@@ -2622,7 +2692,7 @@
       let linkHTML = '';
       if (p.externalLink && p.externalLink.url) {
         linkHTML = `
-          <div style="padding: 40px 0; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+          <div class="reveal" style="padding: 40px 0; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
             <span class="micro-label">${lang === 'es' ? 'PRESENTACIÓN COMPLETA' : 'FULL PRESENTATION'}</span>
             <a class="btn btn-outline" href="${p.externalLink.url}" target="_blank" rel="noopener noreferrer">${p.externalLink.label[lang]}</a>
           </div>
@@ -2630,12 +2700,12 @@
       }
 
       document.getElementById('caseStudyContent').innerHTML = `
-        <div class="cs-top-bar">
+        <div class="cs-top-bar reveal">
           <button class="text-link" onclick="navigate('work')">${t.backToWork}</button>
           <span class="micro-label">${p.num} · ${p.year}</span>
         </div>
 
-        <div class="cs-editorial-header">
+        <div class="cs-editorial-header reveal">
           <div>
             <h1 class="cs-project-name">${p.title[lang]}</h1>
             <p class="micro-label" style="margin-top: 6px;">${p.client[lang]}</p>
@@ -2652,7 +2722,7 @@
           </div>
         </div>
 
-        <div class="cs-gallery-pair">
+        <div class="cs-gallery-pair reveal">
           ${renderMediaSlot(p.heroImage, '4 / 3', p.num, p.year, p.heroHint[lang], p.client[lang])}
           ${renderMediaSlot(p.detailImage, '4 / 3', p.num, p.year, p.detailHint[lang], p.client[lang])}
         </div>
@@ -2665,7 +2735,7 @@
 
         ${linkHTML}
 
-        <div class="cs-next">
+        <div class="cs-next reveal">
           <div>
             <span class="micro-label">${t.nextProject}</span>
             <h3 class="project-title" style="margin-top: 6px;">${nextP.title[lang]}</h3>
@@ -2673,6 +2743,59 @@
           <button class="btn btn-primary" onclick="openProject('${nextP.id}')">${t.nextProject}</button>
         </div>
       `;
+    }
+
+    /* Kinetic Hero Word-by-Word Masked Reveal */
+    function animateHero() {
+      const hero = document.getElementById('heroSection');
+      const titleEl = document.getElementById('heroTitleEl');
+      if (!hero || !titleEl) return;
+
+      hero.classList.remove('hero-ready');
+      const rawText = (i18n[state.lang].heroTitle || titleEl.textContent).trim();
+      const words = rawText.split(/\s+/);
+      titleEl.innerHTML = words
+        .map((w, i) => `<span class="word-mask"><span class="word-inner" style="--d: ${120 + i * 32}ms">${w}</span></span>`)
+        .join(' ');
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          hero.classList.add('hero-ready');
+        });
+      });
+    }
+
+    /* Scroll Reveal Observer */
+    let revealObserver = null;
+    function initScrollReveals() {
+      if (revealObserver) revealObserver.disconnect();
+
+      const activeView = document.querySelector('.page-view.active');
+      const targets = [
+        ...(activeView ? activeView.querySelectorAll('.reveal') : []),
+        ...document.querySelectorAll('footer.reveal')
+      ];
+
+      revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.06, rootMargin: '0px 0px -24px 0px' });
+
+      requestAnimationFrame(() => {
+        targets.forEach(el => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight * 0.96) {
+            el.classList.add('in-view');
+          } else {
+            el.classList.remove('in-view');
+            revealObserver.observe(el);
+          }
+        });
+      });
     }
 
     function applyTranslations() {
@@ -2686,6 +2809,8 @@
       renderGallery();
       renderAbout();
       if (state.route === 'case') renderCaseStudy();
+      animateHero();
+      initScrollReveals();
     }
 
     function setLang(lang) {
@@ -2709,6 +2834,8 @@
       });
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (route === 'home') animateHero();
+      initScrollReveals();
     }
 
     function openProject(id) {
@@ -2723,6 +2850,7 @@
         btn.classList.toggle('active', btn.dataset.filter === filter);
       });
       renderWork();
+      initScrollReveals();
     }
 
     function setViewMode(mode) {
@@ -2730,6 +2858,7 @@
       document.getElementById('btnViewGrid').classList.toggle('active', mode === 'grid');
       document.getElementById('btnViewIndex').classList.toggle('active', mode === 'index');
       renderWork();
+      initScrollReveals();
     }
 
     function toggleMobileMenu() {
